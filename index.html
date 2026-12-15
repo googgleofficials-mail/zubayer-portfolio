@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zubayer | AI Specialist & Full-Stack Developer Portfolio</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+            accent: {
+              500: '#06b6d4',
+              600: '#0891b2',
+            }
+          },
+          animation: {
+            'blob': 'blob 7s infinite',
+            'fade-in': 'fadeIn 0.4s ease-out forwards',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Marked.js for Markdown Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Highlight.js for Syntax Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <style>
+    /* Custom Scrollbar & Markdown Typography */
+    body {
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 1s step-start infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    /* Markdown Rendered Content Styling */
+    .markdown-body h1 { font-size: 1.75rem; font-weight: 700; margin: 1.25rem 0 0.75rem; }
+    .markdown-body h2 { font-size: 1.4rem; font-weight: 700; margin: 1.15rem 0 0.65rem; }
+    .markdown-body h3 { font-size: 1.15rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+    .markdown-body p { margin-bottom: 0.85rem; line-height: 1.7; }
+    .markdown-body ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.85rem; }
+    .markdown-body ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 0.85rem; }
+    .markdown-body pre {
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+      background: #1e293b !important;
+    }
+    .markdown-body code:not(pre code) {
+      background: rgba(99, 102, 241, 0.15);
+      color: #6366f1;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.375rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875em;
+    }
+    .markdown-body blockquote {
+      border-left: 4px solid #6366f1;
+      padding-left: 1rem;
+      font-style: italic;
+      opacity: 0.85;
+      margin: 1rem 0;
+    }
+    /* Print Styling for Resume Modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-resume, #printable-resume * {
+        visibility: visible;
+      }
+      #printable-resume {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Responsive Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full glass-nav bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#hero" onclick="switchMainView('public')" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+            ZB
+          </div>
+          <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+            Zubayer<span class="text-indigo-600 dark:text-indigo-400">.dev</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav id="desktop-nav-links" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#about-timeline" onclick="switchMainView('public')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Timeline</a>
+          <a href="#skills" onclick="switchMainView('public')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a>
+          <a href="#projects" onclick="switchMainView('public')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
+          <a href="#blog" onclick="switchMainView('public')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Blog</a>
+          <a href="#github-section" onclick="switchMainView('public')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">GitHub</a>
+          <a href="#contact" onclick="switchMainView('public')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle, Admin Button, Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <!-- OS-aware Dark/Light Mode Toggle -->
+          <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+          </button>
+
+          <!-- Admin Dashboard Switch Button -->
+          <button id="nav-admin-btn" onclick="toggleAdminView()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-indigo-600 text-white hover:bg-slate-800 dark:hover:bg-indigo-500 shadow-sm transition-all">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span id="nav-admin-label">Admin</span>
+            <span id="nav-unread-badge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-rose-500 text-white rounded-full">0</span>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" aria-label="Open Mobile Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Accessible Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-2 shadow-xl">
+      <a href="#about-timeline" onclick="closeMobileDrawer(); switchMainView('public')" class="block px-3 py-2.5 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Experience & Education</a>
+      <a href="#skills" onclick="closeMobileDrawer(); switchMainView('public')" class="block px-3 py-2.5 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Technical Skills</a>
+      <a href="#projects" onclick="closeMobileDrawer(); switchMainView('public')" class="block px-3 py-2.5 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Projects Showcase</a>
+      <a href="#blog" onclick="closeMobileDrawer(); switchMainView('public')" class="block px-3 py-2.5 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Technical Articles</a>
+      <a href="#github-section" onclick="closeMobileDrawer(); switchMainView('public')" class="block px-3 py-2.5 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900">GitHub Activity</a>
+      <a href="#contact" onclick="closeMobileDrawer(); switchMainView('public')" class="block px-3 py-2.5 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Contact Me</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC-FACING PORTFOLIO INTERFACE                             -->
+  <!-- ===================================================================== -->
+  <main id="public-view" class="block">
+
+    <!-- 1. Adaptive Hero Section -->
+    <section id="hero" class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-32">
+      <!-- Decorative Animated Ambient Blobs -->
+      <div class="absolute top-10 -left-10 w-72 h-72 bg-indigo-500/20 dark:bg-indigo-500/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob pointer-events-none"></div>
+      <div class="absolute top-20 right-0 w-72 h-72 bg-cyan-400/20 dark:bg-cyan-500/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-2000 pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-300 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              Available for AI & Full-Stack Engineering Roles
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+              Hi, I'm <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500">Zubayer</span>
+            </h1>
+
+            <div class="text-xl sm:text-2xl lg:text-3xl font-mono font-semibold text-slate-700 dark:text-slate-300 h-10 flex items-center justify-center lg:justify-start">
+              <span class="text-indigo-600 dark:text-indigo-400 mr-2">&gt;</span>
+              <span id="typing-text" class="typing-cursor"></span>
+            </div>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Building intelligent Python backends, production-grade machine learning pipelines, and responsive full-stack web applications with clean architecture and modern security practices.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#projects" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+                <span>Explore Projects</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+
+              <button onclick="openResumeModal()" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 text-slate-800 dark:text-slate-100 font-semibold shadow-sm flex items-center gap-2 transition-all hover:-translate-y-0.5">
+                <i data-lucide="file-text" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                <span>Download / Print Resume</span>
+              </button>
+            </div>
+
+            <!-- Quick Stats Strip -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p id="hero-stat-projects" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">4+</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Featured Builds</p>
+              </div>
+              <div>
+                <p id="hero-stat-skills" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">12+</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Core Technologies</p>
+              </div>
+              <div>
+                <p id="hero-stat-views" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">1,240</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Portfolio Views</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Interactive Code / System Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden text-left">
+              <div class="flex items-center justify-between px-4 py-3 bg-slate-950/90 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <span class="text-xs font-mono text-slate-400">developer_profile.py</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">ONLINE</span>
+              </div>
+              <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed text-slate-300 overflow-x-auto">
+<pre class="bg-transparent p-0 m-0"><code class="language-python">class DeveloperProfile:
+    def __init__(self):
+        self.name = "Zubayer"
+        self.focus = [
+            "AI & LLM Systems",
+            "Python Backend Architecture",
+            "Full-Stack Web Apps"
+        ]
+        self.stack = {
+            "languages": ["Python", "TypeScript", "SQL"],
+            "ai_ml": ["PyTorch", "LangChain", "RAG"],
+            "web": ["FastAPI", "React", "Tailwind"]
+        }
+
+    def deploy_solution(self, problem: str) -> str:
+        return f"Scalable AI solution for {problem}"
+
+# Ready to collaborate
+dev = DeveloperProfile()</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Experience & Education Timeline -->
+    <section id="about-timeline" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Career & Academics</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Experience & Education Timeline</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">Click any milestone below to expand technical responsibilities, coursework, and key achievements.</p>
+        </div>
+
+        <!-- Vertical Responsive Timeline Container -->
+        <div id="timeline-container" class="relative border-l-2 border-indigo-200 dark:border-indigo-900/80 ml-3 sm:ml-6 space-y-8">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Dynamic Skills & Proficiency Matrix (Managed via Admin CRUD) -->
+    <section id="skills" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Core Competencies</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Technical Skills & Proficiency</h2>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Dynamically synced with the Admin Dashboard database.</p>
+        </div>
+
+        <div id="public-skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically from state -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Filterable Project Showcase -->
+    <section id="projects" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Engineering Portfolio</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Featured Projects</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">Search by keyword or filter by technology tags. Click any project card to inspect architecture notes and challenges faced.</p>
+        </div>
+
+        <!-- Search & Multi-Tag Filter Controls -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10 bg-slate-50 dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+          <!-- Search Input -->
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="project-search" placeholder="Search projects by title, tech, or description..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <!-- Tag Filter Pills -->
+          <div id="project-tag-filters" class="flex flex-wrap items-center gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="public-projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Technical Blog / Articles Section (Markdown + Syntax Highlighting + Reading Time) -->
+    <section id="blog" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Engineering Notes</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Technical Blog & Articles</h2>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Rendered in Markdown with syntax-highlighted code blocks & reading metrics.</p>
+        </div>
+
+        <div id="public-blogs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bonus Task: GitHub Integration & Contribution Activity -->
+    <section id="github-section" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Open Source & Activity</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">GitHub Repositories & Contributions</h2>
+          </div>
+
+          <!-- Live GitHub Username Fetcher -->
+          <form onsubmit="handleGithubFetch(event)" class="flex items-center gap-2 w-full sm:w-auto">
+            <div class="relative flex-1 sm:w-60">
+              <i data-lucide="github" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="github-username-input" value="torvalds" placeholder="Enter GitHub username..." class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-sm font-semibold transition-colors whitespace-nowrap">
+              Fetch Repos
+            </button>
+          </form>
+        </div>
+
+        <!-- Contribution Activity Heatmap Graph -->
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 mb-8">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+              <i data-lucide="activity" class="w-4 h-4 text-emerald-500"></i>
+              <span>Annual Contribution Activity Heatmap (<span id="gh-display-user">zubayer-dev</span>)</span>
+            </h3>
+            <div class="flex items-center gap-1.5 text-xs text-slate-500">
+              <span>Less</span>
+              <span class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-slate-800"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald-300 dark:bg-emerald-900"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald-400 dark:bg-emerald-700"></span>
+              <span class="w-3 h-3 rounded-sm bg-emerald-500"></span>
+              <span>More</span>
+            </div>
+          </div>
+          <div id="github-heatmap" class="grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto pb-2">
+            <!-- 35 weeks of contribution squares generated via JS -->
+          </div>
+        </div>
+
+        <!-- Public Repositories Cards -->
+        <div id="github-repos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated via GitHub API with fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Public Contact Form (Sends Directly to Admin Inbox) -->
+    <section id="contact" class="py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-8 sm:p-12 text-white shadow-2xl border border-indigo-500/20">
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Get In Touch</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Let's Build Something Intelligent</h2>
+            <p class="text-slate-300 mt-3 text-sm sm:text-base">Have a project in mind or want to discuss AI & Python engineering? Send a message—it goes straight to my Admin Dashboard inbox.</p>
+          </div>
+
+          <form id="public-contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Your Name</label>
+                <input type="text" id="contact-name" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Email Address</label>
+                <input type="email" id="contact-email" required placeholder="jane@company.com" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Subject</label>
+              <input type="text" id="contact-subject" required placeholder="AI Automation Consultation / Hiring Inquiry" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Message</label>
+              <textarea id="contact-message" rows="4" required placeholder="Tell me about your project goals, timeline, or role..." class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"></textarea>
+            </div>
+            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-white font-bold shadow-lg flex items-center justify-center gap-2 transition-all">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: SECURE ADMIN DASHBOARD & AUTHENTICATION                       -->
+  <!-- ===================================================================== -->
+  <section id="admin-view" class="hidden min-h-[calc(100vh-4rem)] py-10 bg-slate-100/70 dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- A. Admin Authentication Gate (Shown when logged out) -->
+      <div id="admin-login-screen" class="max-w-md mx-auto my-12 bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-xl">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-5">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Admin Portal Login</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Authenticate to manage projects, Markdown articles, skills, and inbox messages.</p>
+
+        <!-- Demo Credentials Banner -->
+        <div class="mt-4 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300 space-y-1">
+          <p class="font-bold flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5"></i> Demo Credentials (SHA-256 Verified):</p>
+          <p>Username: <code class="font-mono font-bold">admin</code> &nbsp;|&nbsp; Password: <code class="font-mono font-bold">admin123</code></p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Username</label>
+            <input type="text" id="admin-user-input" value="admin" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Password</label>
+            <input type="password" id="admin-pass-input" value="admin123" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between pt-2 gap-3">
+            <button type="button" onclick="switchMainView('public')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+              Back to Site
+            </button>
+            <button type="submit" class="flex-1 py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md transition-colors">
+              Sign In to Dashboard
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- B. Authenticated Admin Control Panel -->
+      <div id="admin-dashboard-content" class="hidden space-y-8">
+        <!-- Admin Top Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Session Active</span>
+              <span class="text-xs text-slate-400 font-mono">Role: SuperAdmin</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Portfolio Command Center</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="resetDemoDatabase()" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+              Reset Demo Data
+            </button>
+            <button onclick="switchMainView('public')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">
+              View Live Site
+            </button>
+            <button onclick="handleAdminLogout()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Basic Analytics Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase">
+              <span>Total Page Views</span>
+              <i data-lucide="eye" class="w-4 h-4 text-indigo-500"></i>
+            </div>
+            <p id="stat-total-views" class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">1,240</p>
+            <p class="text-xs text-emerald-500 mt-1">+14% from last week</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase">
+              <span>Most-Viewed Project</span>
+              <i data-lucide="trending-up" class="w-4 h-4 text-cyan-500"></i>
+            </div>
+            <p id="stat-top-project" class="text-lg font-bold text-slate-900 dark:text-white mt-2 truncate">Enterprise RAG Engine</p>
+            <p id="stat-top-project-views" class="text-xs text-slate-500 mt-1">412 views</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase">
+              <span>Published Content</span>
+              <i data-lucide="layers" class="w-4 h-4 text-violet-500"></i>
+            </div>
+            <p id="stat-content-count" class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">4 / 3</p>
+            <p class="text-xs text-slate-500 mt-1">Projects / Technical Articles</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase">
+              <span>Unread Messages</span>
+              <i data-lucide="mail" class="w-4 h-4 text-rose-500"></i>
+            </div>
+            <p id="stat-unread-messages" class="text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-2">1</p>
+            <p class="text-xs text-slate-500 mt-1">From public contact form</p>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <button onclick="switchAdminTab('projects')" id="tab-btn-projects" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white">
+            Manage Projects
+          </button>
+          <button onclick="switchAdminTab('blogs')" id="tab-btn-blogs" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300">
+            Manage Blog Posts
+          </button>
+          <button onclick="switchAdminTab('skills')" id="tab-btn-skills" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300">
+            Manage Skills
+          </button>
+          <button onclick="switchAdminTab('inbox')" id="tab-btn-inbox" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 flex items-center gap-2">
+            <span>Message Inbox</span>
+            <span id="tab-inbox-badge" class="px-2 py-0.5 text-xs rounded-full bg-rose-500 text-white">1</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: PROJECTS CRUD -->
+        <div id="admin-tab-projects" class="admin-tab-panel space-y-6">
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <h3 id="project-form-title" class="text-lg font-bold mb-4">Add New Project</h3>
+            <form id="admin-project-form" onsubmit="saveProjectCRUD(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="hidden" id="edit-project-id" />
+              <div>
+                <label class="block text-xs font-semibold uppercase mb-1">Project Title *</label>
+                <input type="text" id="proj-title" required placeholder="e.g., Autonomous Multi-Agent Researcher" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase mb-1">Tags (Comma separated) *</label>
+                <input type="text" id="proj-tags" required placeholder="Python, AI/ML, FastAPI" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-semibold uppercase mb-1">Short Summary *</label>
+                <input type="text" id="proj-summary" required placeholder="Brief overview displayed on project cards..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase mb-1">Image URL or Upload Local File</label>
+                <div class="flex gap-2">
+                  <input type="text" id="proj-image" placeholder="https://images.unsplash.com/..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+                  <label class="px-3 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold cursor-pointer hover:bg-slate-300 dark:hover:bg-slate-700 flex items-center">
+                    <span>Upload</span>
+                    <input type="file" accept="image/*" onchange="handleProjectImageUpload(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold uppercase mb-1">Live Demo URL</label>
+                  <input type="url" id="proj-demo" placeholder="https://demo.example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase mb-1">GitHub Repo URL</label>
+                  <input type="url" id="proj-github" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase mb-1">Architecture Notes *</label>
+                <textarea id="proj-architecture" rows="3" required placeholder="Explain system design, database schema, caching, or model pipeline..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase mb-1">Challenges Faced & Solutions *</label>
+                <textarea id="proj-challenges" rows="3" required placeholder="Describe key bottlenecks overcome during development..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm"></textarea>
+              </div>
+              <div class="md:col-span-2 flex items-center gap-3">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Save Project</button>
+                <button type="button" onclick="resetProjectForm()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Projects Table -->
+          <div id="admin-projects-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 2: BLOG POSTS CRUD (With Live Side-by-Side Markdown Preview) -->
+        <div id="admin-tab-blogs" class="admin-tab-panel hidden space-y-6">
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <h3 id="blog-form-title" class="text-lg font-bold mb-4">Write / Edit Technical Article (Markdown Supported)</h3>
+            <form id="admin-blog-form" onsubmit="saveBlogCRUD(event)" class="space-y-4">
+              <input type="hidden" id="edit-blog-id" />
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase mb-1">Article Title *</label>
+                  <input type="text" id="blog-title" required placeholder="e.g., Optimizing RAG Pipelines with Hybrid Search" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase mb-1">Category Tag *</label>
+                  <input type="text" id="blog-category" required placeholder="AI Engineering / Python / Security" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+                </div>
+              </div>
+
+              <!-- Side-by-Side Markdown Editor & Live Preview -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase mb-1">Markdown Content *</label>
+                  <textarea id="blog-content" rows="10" required oninput="updateLiveMarkdownPreview()" placeholder="# Heading&#10;&#10;Write your technical article using **Markdown** and fenced code blocks:&#10;&#10;```python&#10;print('Hello AI')&#10;```" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase mb-1">Live Rendered Preview</label>
+                  <div id="blog-live-preview" class="h-[234px] overflow-y-auto p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 markdown-body text-sm">
+                    <p class="text-slate-400 italic">Start typing Markdown on the left to see live rendered output...</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Publish Article</button>
+                <button type="button" onclick="resetBlogForm()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm">Clear Editor</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="admin-blogs-list" class="space-y-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: SKILLS & PROFICIENCY CRUD -->
+        <div id="admin-tab-skills" class="admin-tab-panel hidden space-y-6">
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <h3 class="text-lg font-bold mb-4">Add / Update Technical Skill</h3>
+            <form onsubmit="saveSkillCRUD(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+              <input type="hidden" id="edit-skill-id" />
+              <div>
+                <label class="block text-xs font-semibold uppercase mb-1">Skill Name *</label>
+                <input type="text" id="skill-name" required placeholder="e.g., PyTorch" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase mb-1">Category *</label>
+                <select id="skill-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm">
+                  <option value="AI & Machine Learning">AI & Machine Learning</option>
+                  <option value="Backend & Python">Backend & Python</option>
+                  <option value="Frontend & Cloud">Frontend & Cloud</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase mb-1">Proficiency (%): <span id="skill-range-val">85</span>%</label>
+                <input type="range" id="skill-level" min="10" max="100" value="85" oninput="document.getElementById('skill-range-val').textContent=this.value" class="w-full accent-indigo-600" />
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Save Skill</button>
+            </form>
+          </div>
+
+          <div id="admin-skills-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- TAB 4: MESSAGE INBOX -->
+        <div id="admin-tab-inbox" class="admin-tab-panel hidden space-y-4">
+          <div id="admin-messages-list" class="space-y-4">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: PROJECT DETAIL, BLOG READER, & PRINTABLE RESUME               -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. Project Detailed Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-in">
+      <div class="relative h-56 sm:h-72 bg-slate-800">
+        <img id="modal-proj-img" src="" alt="Project Cover" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x400/1e293b/818cf8?text=AI+Architecture+Preview'" />
+        <button onclick="closeModal('project-modal')" class="absolute top-4 right-4 p-2.5 rounded-full bg-slate-950/70 text-white hover:bg-slate-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="modal-proj-tags" class="flex flex-wrap gap-2"></div>
+          <span class="text-xs font-mono text-slate-500 flex items-center gap-1">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i> <span id="modal-proj-views">0</span> views
+          </span>
+        </div>
+
+        <h3 id="modal-proj-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"></h3>
+        <p id="modal-proj-summary" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50">
+            <h4 class="text-sm font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-2 mb-2">
+              <i data-lucide="cpu" class="w-4 h-4"></i> System Architecture Notes
+            </h4>
+            <p id="modal-proj-arch" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50">
+            <h4 class="text-sm font-bold text-amber-700 dark:text-amber-300 flex items-center gap-2 mb-2">
+              <i data-lucide="wrench" class="w-4 h-4"></i> Challenges Faced & Solutions
+            </h4>
+            <p id="modal-proj-challenges" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <a id="modal-proj-demo" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+          </a>
+          <a id="modal-proj-github" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-sm font-semibold flex items-center gap-2">
+            <i data-lucide="github" class="w-4 h-4"></i> GitHub Repository
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Technical Blog Reader Modal -->
+  <div id="blog-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-10 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <div class="flex items-center gap-3 text-xs font-medium text-slate-500">
+          <span id="modal-blog-category" class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold"></span>
+          <span id="modal-blog-readtime"></span>
+          <span id="modal-blog-views"></span>
+        </div>
+        <button onclick="closeModal('blog-modal')" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <h2 id="modal-blog-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-6"></h2>
+      <div id="modal-blog-body" class="markdown-body text-slate-700 dark:text-slate-300"></div>
+    </div>
+  </div>
+
+  <!-- 3. Downloadable / Printable Resume Modal -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-10">
+      <div class="no-print flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Curriculum Vitae Preview</span>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-4 h-4"></i> Print / Save as PDF
+          </button>
+          <button onclick="closeModal('resume-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-600">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Resume Sheet -->
+      <div id="printable-resume" class="space-y-6 text-sm">
+        <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">ZUBAYER</h1>
+            <p class="text-indigo-600 font-semibold">AI Specialist & Python Developer | Full-Stack Web Developer</p>
+          </div>
+          <div class="text-xs text-slate-600 sm:text-right space-y-0.5">
+            <p>zubayer@example.dev</p>
+            <p>github.com/zubayer-dev • linkedin.com/in/zubayer-dev</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">Professional Summary</h2>
+          <p class="text-slate-700 leading-relaxed">
+            Results-driven AI & Full-Stack Developer specializing in Python backend systems, Retrieval-Augmented Generation (RAG) architectures, and modern responsive web applications. Proven ability to take intelligent products from prototype to production deployment.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Experience & Education</h2>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between font-bold">
+                <span>AI & Backend Engineering Fellow — NeuralStack Labs</span>
+                <span>2025 – Present</span>
+              </div>
+              <p class="text-xs text-slate-600">Architected FastAPI microservices, vector search pipelines, and automated evaluation suites for enterprise LLM workflows.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold">
+                <span>Full-Stack Web Developer Intern — CloudPulse Systems</span>
+                <span>2024 – 2025</span>
+              </div>
+              <p class="text-xs text-slate-600">Built responsive React/Tailwind dashboards, REST APIs, and JWT authentication systems backed by PostgreSQL.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold">
+                <span>B.Sc. in Computer Science & Engineering</span>
+                <span>2021 – 2025</span>
+              </div>
+              <p class="text-xs text-slate-600">Focus on Artificial Intelligence, Algorithms, Database Systems, and Web Engineering.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">Core Technical Stack</h2>
+          <p class="text-slate-700"><strong>Languages:</strong> Python, JavaScript (ES6+), TypeScript, SQL &nbsp;|&nbsp; <strong>AI/ML:</strong> PyTorch, LangChain, OpenAI API, FAISS &nbsp;|&nbsp; <strong>Web & DevOps:</strong> FastAPI, React, Tailwind CSS, Docker, Git, Vercel</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-10 bg-white dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-900 dark:text-white">&copy; 2026 Zubayer.dev</span>
+        <span>•</span>
+        <span>Built with Tailwind CSS, Marked.js & GitHub API</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#hero" onclick="switchMainView('public')" class="hover:text-indigo-500">Top</a>
+        <a href="#projects" onclick="switchMainView('public')" class="hover:text-indigo-500">Projects</a>
+        <button onclick="openResumeModal()" class="hover:text-indigo-500">Resume</button>
+        <button onclick="toggleAdminView()" class="hover:text-indigo-500 font-medium">Admin Dashboard</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC, STATE PERSISTENCE & INTERACTIVITY                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. INITIAL DEMO DATABASE (Persisted in localStorage)
+    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'zubayer_portfolio_db_v1';
+
+    const DEFAULT_DB = {
+      pageViews: 1240,
+      timeline: [
+        {
+          id: 'tl-1',
+          period: '2025 – Present',
+          type: 'Work Experience',
+          title: 'AI & Python Systems Developer',
+          organization: 'NeuralStack Labs',
+          summary: 'Designing production Retrieval-Augmented Generation (RAG) APIs and intelligent automation pipelines.',
+          details: [
+            'Built asynchronous Python microservices with FastAPI handling 10k+ daily semantic search queries.',
+            'Reduced LLM hallucination rates by 38% using hybrid BM25 + dense vector reranking.',
+            'Implemented role-based JWT security and automated CI/CD deployment workflows.'
+          ]
+        },
+        {
+          id: 'tl-2',
+          period: '2024 – 2025',
+          type: 'Work Experience',
+          title: 'Full-Stack Web Developer',
+          organization: 'CloudPulse Digital',
+          summary: 'Developed responsive client web applications, admin dashboards, and database-driven platforms.',
+          details: [
+            'Engineered mobile-first UI interfaces with Tailwind CSS, achieving 99/100 Lighthouse performance.',
+            'Designed normalized relational schemas and RESTful CRUD endpoints with strict input validation.',
+            'Integrated real-time analytics dashboards and automated markdown documentation portals.'
+          ]
+        },
+        {
+          id: 'tl-3',
+          period: '2021 – 2025',
+          type: 'Education',
+          title: 'B.Sc. in Computer Science & Engineering',
+          organization: 'Institute of Technology & Science',
+          summary: 'Specialized in Artificial Intelligence, Data Structures, Database Management, and Software Architecture.',
+          details: [
+            'Senior Capstone: Real-time Multilingual Document Intelligence System powered by Transformer models.',
+            'President of the University Python & Open-Source Programming Club.'
+          ]
+        }
+      ],
+      skills: [
+        { id: 'sk-1', name: 'Python & FastAPI', category: 'Backend & Python', level: 95 },
+        { id: 'sk-2', name: 'LLM & RAG Pipelines', category: 'AI & Machine Learning', level: 92 },
+        { id: 'sk-3', name: 'PyTorch & Scikit-Learn', category: 'AI & Machine Learning', level: 85 },
+        { id: 'sk-4', name: 'JavaScript / TypeScript', category: 'Frontend & Cloud', level: 88 },
+        { id: 'sk-5', name: 'Tailwind CSS & Responsive UI', category: 'Frontend & Cloud', level: 94 },
+        { id: 'sk-6', name: 'PostgreSQL & Vector DBs', category: 'Backend & Python', level: 87 }
+      ],
+      projects: [
+        {
+          id: 'proj-1',
+          title: 'Enterprise RAG Knowledge Assistant',
+          summary: 'Context-aware AI assistant capable of ingesting PDFs, Markdown docs, and SQL schemas with citation-backed answers.',
+          tags: ['Python', 'AI/ML', 'FastAPI'],
+          image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80',
+          architecture: 'Uses FastAPI async workers, recursive semantic chunking, FAISS/pgvector hybrid indexing, and streaming Server-Sent Events (SSE) to deliver low-latency token responses.',
+          challenges: 'Overcame context-window overflow on 500+ page technical manuals by introducing a two-stage cross-encoder reranker and metadata filtering.',
+          demoUrl: 'https://example.com',
+          githubUrl: 'https://github.com',
+          views: 412
+        },
+        {
+          id: 'proj-2',
+          title: 'SentinelGuard API Security Scanner',
+          summary: 'Automated Python vulnerability scanner detecting broken authentication, rate-limit gaps, and injection flaws in REST APIs.',
+          tags: ['Python', 'Security', 'Web App'],
+          image: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=80',
+          architecture: 'Built on an asynchronous httpx engine that parses OpenAPI/Swagger specs and runs modular fuzzing probes with detailed JSON/HTML compliance reporting.',
+          challenges: 'Prevented false-positive rate-limit blocks during concurrent scans by implementing adaptive exponential backoff and token-bucket throttling.',
+          demoUrl: 'https://example.com',
+          githubUrl: 'https://github.com',
+          views: 289
+        },
+        {
+          id: 'proj-3',
+          title: 'VisionFlow Defect Detection Suite',
+          summary: 'Real-time computer vision inspection dashboard for identifying manufacturing anomalies at 60 FPS.',
+          tags: ['AI/ML', 'Python', 'Web App'],
+          image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+          architecture: 'Quantized YOLOv8 ONNX inference runtime paired with a WebSocket telemetry stream and interactive analytics dashboard.',
+          challenges: 'Reduced model inference latency from 48ms to 11ms on edge hardware via FP16 quantization and batched frame preprocessing.',
+          demoUrl: 'https://example.com',
+          githubUrl: 'https://github.com',
+          views: 315
+        },
+        {
+          id: 'proj-4',
+          title: 'DevPulse Full-Stack CMS & Analytics',
+          summary: 'Modern developer blogging and portfolio engine featuring live Markdown compilation, RBAC auth, and visitor telemetry.',
+          tags: ['Web App', 'Security'],
+          image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80',
+          architecture: 'Component-driven frontend with client-side Markdown AST parsing, syntax highlighting, and secure session-based CRUD APIs.',
+          challenges: 'Eliminated XSS risks in user-submitted Markdown by configuring strict HTML sanitization rules prior to DOM injection.',
+          demoUrl: 'https://example.com',
+          githubUrl: 'https://github.com',
+          views: 224
+        }
+      ],
+      blogs: [
+        {
+          id: 'blog-1',
+          title: 'Architecting Low-Latency RAG Pipelines in Python',
+          category: 'AI Engineering',
+          date: 'Dec 10, 2026',
+          views: 530,
+          content: `# Why Naive RAG Fails in Production\n\nMost prototype Retrieval-Augmented Generation (RAG) apps rely solely on cosine similarity over fixed 500-token chunks. In production, this leads to fragmented context and missed exact keyword matches.\n\n## Hybrid Search Strategy\n\nCombining **dense vector embeddings** with **sparse BM25 keyword search** dramatically improves recall:\n\n\`\`\`python\nimport asyncio\nfrom typing import List, Dict\n\nasync def hybrid_retrieve(query: str, alpha: float = 0.7) -> List[Dict]:\n    dense_task = vector_store.similarity_search(query, k=10)\n    sparse_task = bm25_index.search(query, k=10)\n    dense_hits, sparse_hits = await asyncio.gather(dense_task, sparse_task)\n    return reciprocal_rank_fusion(dense_hits, sparse_hits, weight=alpha)\n\`\`\`\n\n> **Key Takeaway:** Always measure retrieval precision independently from LLM generation quality.`
+        },
+        {
+          id: 'blog-2',
+          title: 'Securing Full-Stack Web Applications: JWT & XSS Checklist',
+          category: 'Web Security',
+          date: 'Nov 24, 2026',
+          views: 389,
+          content: `# Essential Security Hardening for Modern Web Apps\n\nWhen building full-stack portfolios or SaaS dashboards with admin CRUD capabilities, protecting session state and user inputs is critical.\n\n### 1. Password Hashing\nNever store plaintext passwords. Always hash credentials using **SHA-256 / Argon2 / bcrypt** with unique salts before persistence.\n\n### 2. Sanitize Markdown Rendering\nWhen rendering dynamic Markdown articles, ensure raw \`<script>\` tags are stripped or escaped:\n\n\`\`\`javascript\nfunction safeRenderMarkdown(rawMd) {\n  const cleaned = rawMd.replace(/<script\\b[^<]*(?:(?!<\\/script>)<[^<]*)*<\\/script>/gi, '');\n  return marked.parse(cleaned);\n}\n\`\`\``
+        },
+        {
+          id: 'blog-3',
+          title: 'Async Concurrency Patterns in FastAPI Microservices',
+          category: 'Python Backend',
+          date: 'Nov 08, 2026',
+          views: 276,
+          content: `# Avoiding Event Loop Blocking in Python\n\nUsing \`async def\` in FastAPI while calling synchronous blocking I/O libraries will freeze your entire worker thread.\n\n\`\`\`python\nfrom fastapi import FastAPI\nimport httpx\n\napp = FastAPI()\n\n@app.get("/github/{username}")\nasync def fetch_profile(username: str):\n    async with httpx.AsyncClient(timeout=10.0) as client:\n        res = await client.get(f"https://api.github.com/users/{username}")\n        return res.json()\n\`\`\`\n\nAlways prefer \`httpx.AsyncClient\` over \`requests\` inside async route handlers.`
+        }
+      ],
+      messages: [
+        {
+          id: 'msg-1',
+          name: 'Sarah Jenkins',
+          email: 'sarah.j@techventures.io',
+          subject: 'Senior Python / AI Engineer Role',
+          body: 'Hi Zubayer! We reviewed your Enterprise RAG Knowledge Assistant project and would love to schedule a technical chat next week.',
+          date: 'Dec 15, 2026',
+          read: false
+        }
+      ]
+    };
+
+    // Load or initialize database state
+    let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(DEFAULT_DB);
+    db.pageViews += 1; // Increment page view on visit
+    saveDB();
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      updateAnalyticsUI();
+    }
+
+    function resetDemoDatabase() {
+      db = structuredClone(DEFAULT_DB);
+      saveDB();
+      renderAllPublicSections();
+      renderAllAdminSections();
+      showToast('Demo database reset to default state.', 'info');
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. THEME ENGINE (OS Preference Detection + Persistent Toggle)
+    // -----------------------------------------------------------------------
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('portfolio_theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    } else {
+      htmlEl.classList.remove('dark');
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
+      showToast(`Switched to ${isDark ? 'Dark' : 'Light'} Mode`, 'info');
+    });
+
+    // Mobile Hamburger Drawer
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('hidden');
+    });
+    function closeMobileDrawer() {
+      mobileDrawer.classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. HERO DYNAMIC TYPING EFFECT
+    // -----------------------------------------------------------------------
+    const roles = [
+      'AI Specialist & Python Developer',
+      'Full-Stack Web Developer',
+      'LLM & RAG Systems Architect',
+      'Tech Enthusiast'
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function runTypingEffect() {
+      const typingEl = document.getElementById('typing-text');
+      if (!typingEl) return;
+      const currentRole = roles[roleIdx];
+
+      if (isDeleting) {
+        typingEl.textContent = currentRole.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typingEl.textContent = currentRole.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let speed = isDeleting ? 40 : 85;
+      if (!isDeleting && charIdx === currentRole.length) {
+        speed = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        speed = 350;
+      }
+      setTimeout(runTypingEffect, speed);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. PUBLIC INTERFACE RENDERING FUNCTIONS
+    // -----------------------------------------------------------------------
+
+    // A. Interactive Experience & Education Timeline
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = db.timeline.map((item, index) => `
+        <div class="relative pl-6 sm:pl-8 group">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-white dark:ring-slate-900 group-hover:scale-125 transition-transform"></span>
+          <div onclick="toggleTimelineDetails('${item.id}')" class="cursor-pointer p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${item.type === 'Education' ? 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400' : 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'}">
+                ${item.type}
+              </span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${item.period}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${item.title}</h3>
+              <i data-lucide="chevron-down" id="icon-${item.id}" class="w-5 h-5 text-slate-400 transition-transform duration-200 ${index === 0 ? 'rotate-180' : ''}"></i>
+            </div>
+            <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">${item.organization}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">${item.summary}</p>
+
+            <!-- Expandable Details -->
+            <div id="details-${item.id}" class="${index === 0 ? 'block' : 'hidden'} mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
+              <p class="text-xs font-bold uppercase text-slate-500">Key Highlights & Impact:</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                ${item.details.map(d => `<li>${d}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function toggleTimelineDetails(id) {
+      const detailsEl = document.getElementById(`details-${id}`);
+      const iconEl = document.getElementById(`icon-${id}`);
+      detailsEl.classList.toggle('hidden');
+      iconEl.classList.toggle('rotate-180');
+    }
+
+    // B. Skills & Proficiency Section
+    function renderPublicSkills() {
+      const grid = document.getElementById('public-skills-grid');
+      const categories = [...new Set(db.skills.map(s => s.category))];
+
+      grid.innerHTML = categories.map(cat => {
+        const catSkills = db.skills.filter(s => s.category === cat);
+        return `
+          <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+              <span>${cat}</span>
+            </h3>
+            <div class="space-y-4">
+              ${catSkills.map(sk => `
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                    <span class="text-slate-700 dark:text-slate-200">${sk.name}</span>
+                    <span class="font-mono text-indigo-600 dark:text-indigo-400">${sk.level}%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 transition-all duration-500" style="width: ${sk.level}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // C. Filterable Project Showcase (Search + Multi-Tag Filtering + Detailed Modal)
+    let activeProjectTag = 'All';
+
+    function renderProjectFilters() {
+      const tagSet = new Set(['All']);
+      db.projects.forEach(p => p.tags.forEach(t => tagSet.add(t)));
+      const container = document.getElementById('project-tag-filters');
+
+      container.innerHTML = Array.from(tagSet).map(tag => `
+        <button onclick="setProjectTagFilter('${tag}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+          activeProjectTag === tag
+            ? 'bg-indigo-600 text-white shadow-sm'
+            : 'bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+        }">
+          ${tag}
+        </button>
+      `).join('');
+    }
+
+    function setProjectTagFilter(tag) {
+      activeProjectTag = tag;
+      renderProjectFilters();
+      renderPublicProjects();
+    }
+
+    document.getElementById('project-search').addEventListener('input', renderPublicProjects);
+
+    function renderPublicProjects() {
+      const query = document.getElementById('project-search').value.toLowerCase().trim();
+      const grid = document.getElementById('public-projects-grid');
+
+      const filtered = db.projects.filter(proj => {
+        const matchesTag = activeProjectTag === 'All' || proj.tags.includes(activeProjectTag);
+        const matchesSearch =
+          proj.title.toLowerCase().includes(query) ||
+          proj.summary.toLowerCase().includes(query) ||
+          proj.tags.some(t => t.toLowerCase().includes(query));
+        return matchesTag && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-slate-50 dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+            <p class="text-slate-500 dark:text-slate-400 font-medium">No projects match your search or tag criteria.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(proj => `
+        <article onclick="openProjectModal('${proj.id}')" class="cursor-pointer group rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-400 dark:hover:border-indigo-500 transition-all flex flex-col">
+          <div class="relative h-52 overflow-hidden bg-slate-800">
+            <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x400/1e293b/818cf8?text=Project+Architecture'" />
+            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-950/75 text-white text-xs font-mono flex items-center gap-1 backdrop-blur-sm">
+              <i data-lucide="eye" class="w-3 h-3 text-cyan-400"></i> ${proj.views}
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                ${proj.tags.map(t => `<span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">${t}</span>`).join('')}
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${proj.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 line-clamp-2">${proj.summary}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              <span>Inspect Architecture & Challenges</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openProjectModal(id) {
+      const proj = db.projects.find(p => p.id === id);
+      if (!proj) return;
+      proj.views += 1;
+      saveDB();
+      renderPublicProjects();
+
+      document.getElementById('modal-proj-img').src = proj.image;
+      document.getElementById('modal-proj-title').textContent = proj.title;
+      document.getElementById('modal-proj-summary').textContent = proj.summary;
+      document.getElementById('modal-proj-arch').textContent = proj.architecture;
+      document.getElementById('modal-proj-challenges').textContent = proj.challenges;
+      document.getElementById('modal-proj-views').textContent = proj.views;
+      document.getElementById('modal-proj-demo').href = proj.demoUrl || '#';
+      document.getElementById('modal-proj-github').href = proj.githubUrl || '#';
+      document.getElementById('modal-proj-tags').innerHTML = proj.tags
+        .map(t => `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">${t}</span>`)
+        .join('');
+
+      openModal('project-modal');
+      lucide.createIcons();
+    }
+
+    // D. Technical Blog / Articles (Markdown + Reading Time + View Counter)
+    function calculateReadingTime(text) {
+      const words = text.trim().split(/\s+/).length;
+      const mins = Math.max(1, Math.ceil(words / 200));
+      return `${mins} min read`;
+    }
+
+    function renderPublicBlogs() {
+      const grid = document.getElementById('public-blogs-grid');
+      grid.innerHTML = db.blogs.map(blog => {
+        const readTime = calculateReadingTime(blog.content);
+        const plainExcerpt = blog.content.replace(/[#*`>-]/g, '').slice(0, 130) + '...';
+        return `
+          <article onclick="openBlogModal('${blog.id}')" class="cursor-pointer group p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">${blog.category}</span>
+                <span>${readTime}</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${blog.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 line-clamp-3">${plainExcerpt}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+              <span>${blog.date}</span>
+              <span class="flex items-center gap-1 font-mono"><i data-lucide="eye" class="w-3.5 h-3.5"></i> ${blog.views}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openBlogModal(id) {
+      const blog = db.blogs.find(b => b.id === id);
+      if (!blog) return;
+      blog.views += 1;
+      saveDB();
+      renderPublicBlogs();
+
+      document.getElementById('modal-blog-title').textContent = blog.title;
+      document.getElementById('modal-blog-category').textContent = blog.category;
+      document.getElementById('modal-blog-readtime').textContent = calculateReadingTime(blog.content);
+      document.getElementById('modal-blog-views').textContent = `${blog.views} views`;
+
+      // Sanitize script tags & render Markdown with Highlight.js
+      const sanitizedMd = blog.content.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
+      const bodyEl = document.getElementById('modal-blog-body');
+      bodyEl.innerHTML = marked.parse(sanitizedMd);
+      bodyEl.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
+
+      openModal('blog-modal');
+      lucide.createIcons();
+    }
+
+    // E. Bonus: GitHub Integration (Heatmap + Real GitHub API with Fallback)
+    function renderGithubHeatmap() {
+      const heatmap = document.getElementById('github-heatmap');
+      const levels = [
+        'bg-slate-200 dark:bg-slate-800',
+        'bg-emerald-300 dark:bg-emerald-900',
+        'bg-emerald-400 dark:bg-emerald-700',
+        'bg-emerald-500'
+      ];
+      let cells = '';
+      for (let i = 0; i < 245; i++) {
+        const rand = Math.random();
+        const lvl = rand > 0.78 ? 3 : rand > 0.55 ? 2 : rand > 0.35 ? 1 : 0;
+        cells += `<span class="w-3 h-3 rounded-sm ${levels[lvl]}" title="Contribution activity"></span>`;
+      }
+      heatmap.innerHTML = cells;
+    }
+
+    const FALLBACK_REPOS = [
+      { name: 'rag-hybrid-engine', description: 'Production Python Retrieval-Augmented Generation server with FastAPI and FAISS.', language: 'Python', stargazers_count: 148, forks_count: 29, html_url: 'https://github.com' },
+      { name: 'sentinel-api-scanner', description: 'Automated REST & GraphQL security vulnerability fuzzer built with asyncio.', language: 'Python', stargazers_count: 94, forks_count: 17, html_url: 'https://github.com' },
+      { name: 'portfolio-fullstack-cms', description: 'Responsive developer portfolio with Markdown blog engine and Admin CRUD.', language: 'JavaScript', stargazers_count: 72, forks_count: 14, html_url: 'https://github.com' }
+    ];
+
+    async function fetchGithubRepos(username = 'torvalds') {
+      const grid = document.getElementById('github-repos-grid');
+      document.getElementById('gh-display-user').textContent = username;
+      grid.innerHTML = `<div class="col-span-full text-center py-6 text-sm text-slate-500">Fetching public repositories for @${username}...</div>`;
+
+      try {
+        const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=6`);
+        if (!res.ok) throw new Error('GitHub API rate limit or user not found');
+        const repos = await res.json();
+        renderRepoCards(repos.length ? repos : FALLBACK_REPOS);
+      } catch (err) {
+        renderRepoCards(FALLBACK_REPOS);
+      }
+    }
+
+    function renderRepoCards(repos) {
+      const grid = document.getElementById('github-repos-grid');
+      grid.innerHTML = repos.slice(0, 6).map(repo => `
+        <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono font-bold text-sm text-indigo-600 dark:text-indigo-400 group-hover:underline truncate">${repo.name}</span>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">${repo.description || 'Open-source repository.'}</p>
+          </div>
+          <div class="flex items-center gap-4 mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800 text-xs text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span> ${repo.language || 'Code'}</span>
+            <span class="flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i> ${repo.stargazers_count}</span>
+            <span class="flex items-center gap-1"><i data-lucide="git-fork" class="w-3.5 h-3.5"></i> ${repo.forks_count}</span>
+          </div>
+        </a>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function handleGithubFetch(e) {
+      e.preventDefault();
+      const user = document.getElementById('github-username-input').value.trim();
+      if (user) {
+        fetchGithubRepos(user);
+        renderGithubHeatmap();
+      }
+    }
+
+    // F. Public Contact Form Submission -> Saves to Admin Inbox
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const newMsg = {
+        id: 'msg-' + Date.now(),
+        name: document.getElementById('contact-name').value.trim(),
+        email: document.getElementById('contact-email').value.trim(),
+        subject: document.getElementById('contact-subject').value.trim(),
+        body: document.getElementById('contact-message').value.trim(),
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        read: false
+      };
+      db.messages.unshift(newMsg);
+      saveDB();
+      renderAdminInbox();
+      e.target.reset();
+      showToast('Message delivered directly to Zubayer’s Admin Inbox!', 'success');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. SECURE ADMIN AUTHENTICATION & CRUD OPERATIONS
+    // -----------------------------------------------------------------------
+    // Pre-computed SHA-256 hash of "admin123"
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function isAdminAuthenticated() {
+      return sessionStorage.getItem('portfolio_admin_session') === 'authenticated';
+    }
+
+    function switchMainView(view) {
+      const publicView = document.getElementById('public-view');
+      const adminView = document.getElementById('admin-view');
+      if (view === 'admin') {
+        publicView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        checkAdminAuthUI();
+      } else {
+        adminView.classList.add('hidden');
+        publicView.classList.remove('hidden');
+        renderAllPublicSections();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAdminView() {
+      const isCurrentlyAdmin = !document.getElementById('admin-view').classList.contains('hidden');
+      switchMainView(isCurrentlyAdmin ? 'public' : 'admin');
+    }
+
+    function checkAdminAuthUI() {
+      const loginScreen = document.getElementById('admin-login-screen');
+      const dashContent = document.getElementById('admin-dashboard-content');
+      if (isAdminAuthenticated()) {
+        loginScreen.classList.add('hidden');
+        dashContent.classList.remove('hidden');
+        renderAllAdminSections();
+      } else {
+        loginScreen.classList.remove('hidden');
+        dashContent.classList.add('hidden');
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('admin-user-input').value.trim();
+      const pass = document.getElementById('admin-pass-input').value;
+      const hashed = await sha256(pass);
+
+      if (user === ADMIN_USER && hashed === ADMIN_PASS_HASH) {
+        sessionStorage.setItem('portfolio_admin_session', 'authenticated');
+        showToast('Authenticated! Welcome to the Admin Dashboard.', 'success');
+        checkAdminAuthUI();
+      } else {
+        showToast('Invalid credentials. Use admin / admin123', 'error');
+      }
+    }
+
+    function handleAdminLogout() {
+      sessionStorage.removeItem('portfolio_admin_session');
+      showToast('Logged out of Admin session.', 'info');
+      checkAdminAuthUI();
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white');
+        btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300');
+      activeBtn.classList.add('bg-indigo-600', 'text-white');
+    }
+
+    // --- PROJECTS CRUD ---
+    function handleProjectImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        document.getElementById('proj-image').value = evt.target.result;
+        showToast('Local image encoded and ready to save!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProjectCRUD(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-project-id').value;
+      const projectData = {
+        id: editId || 'proj-' + Date.now(),
+        title: document.getElementById('proj-title').value.trim(),
+        tags: document.getElementById('proj-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+        summary: document.getElementById('proj-summary').value.trim(),
+        image: document.getElementById('proj-image').value.trim() || 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+        demoUrl: document.getElementById('proj-demo').value.trim() || 'https://example.com',
+        githubUrl: document.getElementById('proj-github').value.trim() || 'https://github.com',
+        architecture: document.getElementById('proj-architecture').value.trim(),
+        challenges: document.getElementById('proj-challenges').value.trim(),
+        views: editId ? (db.projects.find(p => p.id === editId)?.views || 0) : 1
+      };
+
+      if (editId) {
+        const idx = db.projects.findIndex(p => p.id === editId);
+        if (idx !== -1) db.projects[idx] = projectData;
+        showToast('Project updated successfully!', 'success');
+      } else {
+        db.projects.unshift(projectData);
+        showToast('New project published to portfolio!', 'success');
+      }
+
+      saveDB();
+      resetProjectForm();
+      renderAdminProjects();
+    }
+
+    function editProjectCRUD(id) {
+      const proj = db.projects.find(p => p.id === id);
+      if (!proj) return;
+      document.getElementById('project-form-title').textContent = 'Edit Project';
+      document.getElementById('edit-project-id').value = proj.id;
+      document.getElementById('proj-title').value = proj.title;
+      document.getElementById('proj-tags').value = proj.tags.join(', ');
+      document.getElementById('proj-summary').value = proj.summary;
+      document.getElementById('proj-image').value = proj.image;
+      document.getElementById('proj-demo').value = proj.demoUrl;
+      document.getElementById('proj-github').value = proj.githubUrl;
+      document.getElementById('proj-architecture').value = proj.architecture;
+      document.getElementById('proj-challenges').value = proj.challenges;
+      window.scrollTo({ top: 200, behavior: 'smooth' });
+    }
+
+    function deleteProjectCRUD(id) {
+      db.projects = db.projects.filter(p => p.id !== id);
+      saveDB();
+      renderAdminProjects();
+      showToast('Project deleted.', 'info');
+    }
+
+    function resetProjectForm() {
+      document.getElementById('project-form-title').textContent = 'Add New Project';
+      document.getElementById('edit-project-id').value = '';
+      document.getElementById('admin-project-form').reset();
+    }
+
+    function renderAdminProjects() {
+      const list = document.getElementById('admin-projects-list');
+      list.innerHTML = db.projects.map(p => `
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <h4 class="font-bold text-slate-900 dark:text-white truncate">${p.title}</h4>
+            <p class="text-xs text-slate-500 truncate">${p.tags.join(' • ')} — ${p.views} views</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="editProjectCRUD('${p.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">Edit</button>
+            <button onclick="deleteProjectCRUD('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-semibold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- BLOG POSTS CRUD (With Live Markdown Preview) ---
+    function updateLiveMarkdownPreview() {
+      const raw = document.getElementById('blog-content').value;
+      const preview = document.getElementById('blog-live-preview');
+      if (!raw.trim()) {
+        preview.innerHTML = '<p class="text-slate-400 italic">Start typing Markdown on the left to see live rendered output...</p>';
+        return;
+      }
+      const sanitized = raw.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
+      preview.innerHTML = marked.parse(sanitized);
+      preview.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
+    }
+
+    function saveBlogCRUD(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-blog-id').value;
+      const blogData = {
+        id: editId || 'blog-' + Date.now(),
+        title: document.getElementById('blog-title').value.trim(),
+        category: document.getElementById('blog-category').value.trim(),
+        content: document.getElementById('blog-content').value,
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        views: editId ? (db.blogs.find(b => b.id === editId)?.views || 0) : 1
+      };
+
+      if (editId) {
+        const idx = db.blogs.findIndex(b => b.id === editId);
+        if (idx !== -1) db.blogs[idx] = blogData;
+        showToast('Article updated!', 'success');
+      } else {
+        db.blogs.unshift(blogData);
+        showToast('Markdown article published!', 'success');
+      }
+
+      saveDB();
+      resetBlogForm();
+      renderAdminBlogs();
+    }
+
+    function editBlogCRUD(id) {
+      const b = db.blogs.find(item => item.id === id);
+      if (!b) return;
+      document.getElementById('blog-form-title').textContent = 'Edit Technical Article';
+      document.getElementById('edit-blog-id').value = b.id;
+      document.getElementById('blog-title').value = b.title;
+      document.getElementById('blog-category').value = b.category;
+      document.getElementById('blog-content').value = b.content;
+      updateLiveMarkdownPreview();
+    }
+
+    function deleteBlogCRUD(id) {
+      db.blogs = db.blogs.filter(b => b.id !== id);
+      saveDB();
+      renderAdminBlogs();
+      showToast('Article deleted.', 'info');
+    }
+
+    function resetBlogForm() {
+      document.getElementById('blog-form-title').textContent = 'Write / Edit Technical Article (Markdown Supported)';
+      document.getElementById('edit-blog-id').value = '';
+      document.getElementById('admin-blog-form').reset();
+      updateLiveMarkdownPreview();
+    }
+
+    function renderAdminBlogs() {
+      const list = document.getElementById('admin-blogs-list');
+      list.innerHTML = db.blogs.map(b => `
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <h4 class="font-bold text-slate-900 dark:text-white truncate">${b.title}</h4>
+            <p class="text-xs text-slate-500">${b.category} • ${calculateReadingTime(b.content)} • ${b.views} views</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="editBlogCRUD('${b.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">Edit</button>
+            <button onclick="deleteBlogCRUD('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-semibold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- SKILLS CRUD ---
+    function saveSkillCRUD(e) {
+      e.preventDefault();
+      const name = document.getElementById('skill-name').value.trim();
+      const category = document.getElementById('skill-category').value;
+      const level = parseInt(document.getElementById('skill-level').value, 10);
+
+      const existingIdx = db.skills.findIndex(s => s.name.toLowerCase() === name.toLowerCase());
+      if (existingIdx !== -1) {
+        db.skills[existingIdx] = { ...db.skills[existingIdx], category, level };
+        showToast('Skill proficiency updated!', 'success');
+      } else {
+        db.skills.push({ id: 'sk-' + Date.now(), name, category, level });
+        showToast('Skill added!', 'success');
+      }
+      saveDB();
+      renderAdminSkills();
+      e.target.reset();
+      document.getElementById('skill-range-val').textContent = '85';
+    }
+
+    function deleteSkillCRUD(id) {
+      db.skills = db.skills.filter(s => s.id !== id);
+      saveDB();
+      renderAdminSkills();
+      showToast('Skill removed.', 'info');
+    }
+
+    function renderAdminSkills() {
+      const list = document.getElementById('admin-skills-list');
+      list.innerHTML = db.skills.map(s => `
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <p class="font-bold text-sm">${s.name} <span class="text-indigo-500 font-mono">(${s.level}%)</span></p>
+            <p class="text-xs text-slate-500">${s.category}</p>
+          </div>
+          <button onclick="deleteSkillCRUD('${s.id}')" class="p-2 rounded-lg text-rose-500 hover:bg-rose-500/10">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // --- MESSAGE INBOX ---
+    function toggleMessageRead(id) {
+      const msg = db.messages.find(m => m.id === id);
+      if (msg) {
+        msg.read = !msg.read;
+        saveDB();
+        renderAdminInbox();
+      }
+    }
+
+    function deleteMessage(id) {
+      db.messages = db.messages.filter(m => m.id !== id);
+      saveDB();
+      renderAdminInbox();
+      showToast('Message deleted from inbox.', 'info');
+    }
+
+    function renderAdminInbox() {
+      const list = document.getElementById('admin-messages-list');
+      if (db.messages.length === 0) {
+        list.innerHTML = `<div class="p-8 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 text-sm">Inbox is empty. Submit the public contact form to test!</div>`;
+        return;
+      }
+
+      list.innerHTML = db.messages.map(m => `
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border ${m.read ? 'border-slate-200 dark:border-slate-800 opacity-80' : 'border-indigo-400 dark:border-indigo-500 shadow-sm'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              ${!m.read ? '<span class="w-2 h-2 rounded-full bg-indigo-500"></span>' : ''}
+              <h4 class="font-bold text-slate-900 dark:text-white">${m.subject}</h4>
+              <span class="text-xs text-slate-400">• ${m.date}</span>
+            </div>
+            <p class="text-xs font-medium text-indigo-600 dark:text-indigo-400">${m.name} (${m.email})</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 pt-1">${m.body}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="toggleMessageRead('${m.id}')" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+              ${m.read ? 'Mark Unread' : 'Mark Read'}
+            </button>
+            <button onclick="deleteMessage('${m.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-600 text-xs font-semibold hover:bg-rose-500/20">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. ANALYTICS & SHARED UI HELPERS
+    // -----------------------------------------------------------------------
+    function updateAnalyticsUI() {
+      const unreadCount = db.messages.filter(m => !m.read).length;
+      const topProj = [...db.projects].sort((a, b) => b.views - a.views)[0];
+
+      // Hero Stats
+      document.getElementById('hero-stat-projects').textContent = `${db.projects.length}+`;
+      document.getElementById('hero-stat-skills').textContent = `${db.skills.length}+`;
+      document.getElementById('hero-stat-views').textContent = db.pageViews.toLocaleString();
+
+      // Nav & Tab Badges
+      const navBadge = document.getElementById('nav-unread-badge');
+      const tabBadge = document.getElementById('tab-inbox-badge');
+      if (unreadCount > 0) {
+        navBadge.textContent = unreadCount;
+        navBadge.classList.remove('hidden');
+        tabBadge.textContent = unreadCount;
+        tabBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+        tabBadge.classList.add('hidden');
+      }
+
+      // Admin Analytics Cards
+      document.getElementById('stat-total-views').textContent = db.pageViews.toLocaleString();
+      document.getElementById('stat-top-project').textContent = topProj ? topProj.title : 'N/A';
+      document.getElementById('stat-top-project-views').textContent = topProj ? `${topProj.views} views` : '0 views';
+      document.getElementById('stat-content-count').textContent = `${db.projects.length} / ${db.blogs.length}`;
+      document.getElementById('stat-unread-messages').textContent = unreadCount;
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openResumeModal() {
+      openModal('resume-modal');
+      lucide.createIcons();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 dark:bg-indigo-600 text-white'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 animate-fade-in ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function renderAllPublicSections() {
+      renderTimeline();
+      renderPublicSkills();
+      renderProjectFilters();
+      renderPublicProjects();
+      renderPublicBlogs();
+      updateAnalyticsUI();
+    }
+
+    function renderAllAdminSections() {
+      renderAdminProjects();
+      renderAdminBlogs();
+      renderAdminSkills();
+      renderAdminInbox();
+      updateAnalyticsUI();
+    }
+
+    // Boot Application on Window Load
+    window.addEventListener('DOMContentLoaded', () => {
+      hljs.highlightAll();
+      runTypingEffect();
+      renderAllPublicSections();
+      renderGithubHeatmap();
+      fetchGithubRepos('torvalds');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
