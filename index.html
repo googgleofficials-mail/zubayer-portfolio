@@ -1,138 +1,1390 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zubayer | AI & Full-Stack Engineer • Cybersecurity & Modern Tech</title>
-  <meta name="description" content="Personal portfolio of Zubayer — Faridpur Zila School SSC Batch 2017 alumnus, AI & GenAI Engineer, Full-Stack Web Architect, and Cybersecurity Builder." />
+  <title>Zubayer | AI, Full-Stack & Cybersecurity Engineer • TTC '17</title>
+  <meta name="description" content="Personal portfolio of Zubayer — Technical Training Center (TTC) SSC Batch 2017 alumnus, AI & LLM Engineer, Full-Stack Developer, and Cybersecurity Architect." />
   <meta property="og:title" content="Zubayer | AI & Full-Stack Engineer" />
-  <meta property="og:description" content="Explore Zubayer's modern AI, Full-Stack Web, and Cybersecurity projects & skills." />
+  <meta property="og:description" content="Explore Zubayer's modern AI, Full-Stack Web, Cybersecurity, and Automation projects." />
   <meta property="og:image" content="https://i.ibb.co.com/JwNQVbwv/photo-2026-12-15-19-40-15.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://i.ibb.co.com/JwNQVbwv/photo-2026-12-15-19-40-15.jpg" />
   <link rel="icon" href="https://i.ibb.co.com/JwNQVbwv/photo-2026-12-15-19-40-15.jpg" />
 
-  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: '#060913',
-            cardDark: '#0d1324',
-          },
-          animation: {
-            'float': 'float 6s ease-in-out infinite',
-            'float-delayed': 'float 6s ease-in-out 3s infinite',
-            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
-            }
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
   <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (DARK & LIGHT MODE)
+       ===================================================================== */
+    :root {
+      --bg-primary: #060913;
+      --bg-secondary: #0b1121;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --bg-card-solid: #0f172a;
+      --bg-glass: rgba(6, 9, 19, 0.82);
+      --border-color: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(6, 182, 212, 0.48);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #06b6d4;
+      --accent-violet: #8b5cf6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    html.light {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-solid: #ffffff;
+      --bg-glass: rgba(248, 250, 252, 0.88);
+      --border-color: rgba(15, 23, 42, 0.1);
+      --border-hover: rgba(8, 145, 178, 0.5);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-cyan: #0891b2;
+      --accent-violet: #7c3aed;
+      --accent-emerald: #059669;
+      --shadow-card: 0 18px 36px -14px rgba(15, 23, 42, 0.1);
+    }
+
+    /* =====================================================================
+       2. RESET & BASE STYLES
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
     body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
       overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Ambient Mesh Background */
-    .mesh-bg {
-      background-image:
-        radial-gradient(at 15% 15%, rgba(6, 182, 212, 0.14) 0px, transparent 45%),
-        radial-gradient(at 85% 20%, rgba(139, 92, 246, 0.14) 0px, transparent 45%),
-        radial-gradient(at 50% 85%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    /* Subtle Tech Grid Overlay */
-    .bg-grid {
-      background-size: 40px 40px;
-      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    button, input, textarea {
+      font-family: inherit;
     }
 
-    /* Interactive Spotlight Card Effect */
-    .spotlight-card {
-      position: relative;
-      overflow: hidden;
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
     }
-    .spotlight-card::before {
-      content: '';
-      position: absolute;
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Ambient Mesh & Grid Background */
+    .ambient-bg {
+      position: fixed;
       inset: 0;
-      background: radial-gradient(
-        500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(6, 182, 212, 0.12),
-        transparent 40%
-      );
-      opacity: 0;
-      transition: opacity 0.3s ease;
+      z-index: -1;
       pointer-events: none;
-      z-index: 1;
-    }
-    .spotlight-card:hover::before {
-      opacity: 1;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(6, 182, 212, 0.13), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.13), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.08), transparent 45%);
     }
 
-    /* Typing Blink Cursor */
-    .typing-cursor::after {
-      content: '|';
-      color: #06b6d4;
-      animation: blink 1s step-start infinite;
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
     }
-    @keyframes blink {
+
+    /* =====================================================================
+       3. STICKY GLASSMORPHIC NAVIGATION BAR
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet), var(--accent-emerald));
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: scale(1.06);
+    }
+
+    .brand-logo-inner {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-name span {
+      color: var(--accent-cyan);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+      box-shadow: 0 8px 22px -6px rgba(6, 182, 212, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(139, 92, 246, 0.55);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 1rem 1.25rem 1.5rem;
+      background: var(--bg-card-solid);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(6, 182, 212, 0.1);
+      color: var(--accent-cyan);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    /* =====================================================================
+       4. HERO SECTION & PORTRAIT SHOWCASE
+       ===================================================================== */
+    .hero {
+      padding: 4.5rem 0 5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.35rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .pill-highlight {
+      color: var(--accent-cyan);
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5.2vw, 4.15rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #22d3ee, #a78bfa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing-wrapper {
+      font-family: var(--font-mono);
+      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      min-height: 2.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .typing-prefix {
+      color: var(--accent-cyan);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.25em;
+      background: var(--accent-cyan);
+      animation: blinkCursor 0.9s steps(1) infinite;
+    }
+
+    @keyframes blinkCursor {
       50% { opacity: 0; }
     }
 
-    /* Scroll Reveal Utility */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 1.85rem;
     }
 
-    /* Print Styling for Executive Resume Modal */
+    .hero-bio strong {
+      color: var(--text-primary);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-cta-group .btn-primary {
+      padding: 0.85rem 1.55rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      max-width: 540px;
+    }
+
+    .metric-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .metric-val.cyan { color: var(--accent-cyan); }
+    .metric-val.violet { color: var(--accent-violet); }
+    .metric-val.emerald { color: var(--accent-emerald); }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Portrait Card */
+    .portrait-stage {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .portrait-glow {
+      position: absolute;
+      inset: -6px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet), var(--accent-emerald));
+      filter: blur(22px);
+      opacity: 0.55;
+      z-index: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .portrait-stage:hover .portrait-glow {
+      opacity: 0.85;
+    }
+
+    .portrait-card {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-card-solid);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #0b1121;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .portrait-card:hover .portrait-frame img {
+      transform: scale(1.04);
+    }
+
+    .portrait-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 3rem 1.1rem 1rem;
+      background: linear-gradient(to top, rgba(6, 9, 19, 0.94), rgba(6, 9, 19, 0.55) 65%, transparent);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+
+    .portrait-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+
+    .portrait-edu {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #22d3ee;
+      margin-top: 2px;
+    }
+
+    .avail-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+    }
+
+    .floating-chip {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 16px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      animation: floatY 5s ease-in-out infinite;
+    }
+
+    .chip-top {
+      top: 24px;
+      left: -24px;
+    }
+
+    .chip-bottom {
+      bottom: 64px;
+      right: -20px;
+      animation-delay: 2.5s;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .chip-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--accent-cyan);
+    }
+
+    .chip-icon.violet {
+      background: rgba(139, 92, 246, 0.14);
+      color: var(--accent-violet);
+    }
+
+    .chip-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .chip-sub {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding: 3rem 0 3.5rem;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .status-pill, .typing-wrapper, .hero-cta-group {
+        justify-content: center;
+      }
+      .hero-bio, .hero-metrics {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .chip-top { left: -8px; }
+      .chip-bottom { right: -8px; }
+    }
+
+    /* =====================================================================
+       5. SHARED SECTION HEADINGS & BENTO CARDS
+       ===================================================================== */
+    .section {
+      padding: 4.5rem 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-header.center {
+      text-align: center;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-cyan);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+
+    .section-desc {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-top: 0.75rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* About Bento */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .about-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .about-highlight {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .highlight-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .highlight-badge.violet {
+      background: rgba(139, 92, 246, 0.12);
+      color: var(--accent-violet);
+    }
+
+    @media (max-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================================
+       6. HIGH-DEMAND SKILLS BENTO GRID
+       ===================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 820px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .skill-card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .skill-card-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .skill-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .skill-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-pct {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+    }
+
+    .progress-fill.emerald {
+      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-cyan));
+    }
+
+    .progress-fill.amber {
+      background: linear-gradient(90deg, var(--accent-amber), #f97316);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       7. FILTERABLE PROJECT SHOWCASE
+       ===================================================================== */
+    .projects-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 340px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.68rem 1rem 0.68rem 2.55rem;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-pill {
+      padding: 0.52rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: #060913;
+      font-weight: 700;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.65rem;
+    }
+
+    @media (max-width: 820px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-card);
+    }
+
+    .project-banner {
+      padding: 1.5rem;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+    }
+
+    .grad-cyan { background: linear-gradient(135deg, #0891b2, #1d4ed8, #312e81); }
+    .grad-emerald { background: linear-gradient(135deg, #059669, #0f766e, #155e75); }
+    .grad-violet { background: linear-gradient(135deg, #7c3aed, #6d28d9, #a21caf); }
+    .grad-amber { background: linear-gradient(135deg, #d97706, #ea580c, #be123c); }
+
+    .banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .banner-cat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .banner-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 1rem;
+    }
+
+    .project-body {
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .project-footer {
+      padding: 0.95rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    /* =====================================================================
+       8. TECHNICAL INSIGHTS / ARTICLES
+       ===================================================================== */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .insight-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .insight-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .insight-cat {
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14);
+      color: var(--accent-violet);
+      font-weight: 700;
+    }
+
+    .insight-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.6rem;
+      transition: color 0.2s ease;
+    }
+
+    .insight-card:hover .insight-title {
+      color: var(--accent-cyan);
+    }
+
+    .insight-excerpt {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .insight-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* =====================================================================
+       9. CHRONOLOGICAL TIMELINE (TTC 2017 -> PRESENT)
+       ===================================================================== */
+    .timeline {
+      position: relative;
+      max-width: 840px;
+      margin: 0 auto;
+      padding-left: 2rem;
+      border-left: 2px solid rgba(6, 182, 212, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 1.65rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.55rem;
+      top: 1.4rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      border: 3px solid var(--bg-primary);
+      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.2);
+    }
+
+    .timeline-dot.ttc {
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.25);
+    }
+
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--accent-cyan);
+    }
+
+    .timeline-badge.ttc {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-emerald);
+    }
+
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .timeline-place {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin: 0.2rem 0 0.65rem;
+    }
+
+    .timeline-list {
+      margin-top: 0.75rem;
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    /* =====================================================================
+       10. CONTACT SECTION & FOOTER
+       ===================================================================== */
+    .contact-box {
+      border-radius: 32px;
+      background: linear-gradient(135deg, #0b132b, #0f172a, #090d16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 3rem;
+      color: #f8fafc;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 860px) {
+      .contact-box {
+        grid-template-columns: 1fr;
+        padding: 1.75rem;
+      }
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-top: 1.75rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .contact-icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #22d3ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-form {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 560px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: #22d3ee;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* =====================================================================
+       11. MODALS & PRINTABLE RESUME
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 7, 18, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--bg-card-solid);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 26px;
+      width: 100%;
+      max-width: 740px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.16);
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .arch-box {
+      padding: 1rem;
+      border-radius: 16px;
+      background: rgba(6, 182, 212, 0.07);
+      border: 1px solid rgba(6, 182, 212, 0.22);
+    }
+
+    .arch-box.violet {
+      background: rgba(139, 92, 246, 0.07);
+      border-color: rgba(139, 92, 246, 0.22);
+    }
+
+    .code-snippet {
+      background: #020617;
+      color: #67e8f9;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 1rem;
+      border-radius: 14px;
+      overflow-x: auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 1rem;
+      white-space: pre;
+    }
+
+    /* Toast Message */
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toast-item {
+      padding: 0.85rem 1.2rem;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      animation: slideIn 0.25s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Printable Resume Sheet */
+    .resume-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 2rem;
+      border-radius: 24px;
+    }
+
     @media print {
       body * {
         visibility: hidden;
       }
-      #printable-resume, #printable-resume * {
+      #printable-cv, #printable-cv * {
         visibility: visible;
       }
-      #printable-resume {
+      #printable-cv {
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
-        background: #ffffff !important;
-        color: #0f172a !important;
-        padding: 0 !important;
-        box-shadow: none !important;
+        padding: 0;
       }
       .no-print {
         display: none !important;
@@ -140,1254 +1392,1097 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 transition-colors duration-300">
+<body>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 pointer-events-none"></div>
+  <div class="ambient-bg"></div>
+  <div class="grid-overlay"></div>
+  <div id="toast-container" class="toast-box"></div>
 
-  <!-- ===================================================================== -->
-  <!-- STICKY GLASSMORPHIC NAVIGATION BAR (Pure Public Portfolio - No Admin)  -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 dark:bg-obsidian/80 border-b border-slate-200/80 dark:border-white/10 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-18">
-        <!-- Brand Monogram & Name -->
-        <a href="#hero" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-violet-600 to-emerald-500 p-[1.5px] shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-            <div class="w-full h-full rounded-[10px] bg-white dark:bg-obsidian flex items-center justify-center font-display font-bold text-base tracking-tight text-slate-900 dark:text-white">
-              ZB
-            </div>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-display font-bold text-lg tracking-tight leading-none text-slate-900 dark:text-white">
-              Zubayer<span class="text-cyan-500">.dev</span>
-            </span>
-            <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 tracking-wider uppercase mt-0.5">FZS '17 • Tech Builder</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-          <a href="#about" class="hover:text-cyan-500 transition-colors">About</a>
-          <a href="#skills" class="hover:text-cyan-500 transition-colors">Skills</a>
-          <a href="#projects" class="hover:text-cyan-500 transition-colors">Projects</a>
-          <a href="#journey" class="hover:text-cyan-500 transition-colors">Journey</a>
-          <a href="#insights" class="hover:text-cyan-500 transition-colors">Insights</a>
-          <a href="#contact" class="hover:text-cyan-500 transition-colors">Contact</a>
-        </nav>
-
-        <!-- Right Controls: Theme Toggle & Resume CTA -->
-        <div class="flex items-center gap-2.5">
-          <button id="theme-toggle" aria-label="Toggle Light or Dark Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition-all">
-            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-            <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
-          </button>
-
-          <button onclick="openResumeModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white shadow-md shadow-cyan-500/20 transition-all hover:-translate-y-0.5">
-            <i data-lucide="file-text" class="w-4 h-4"></i>
-            <span>Resume</span>
-          </button>
-
-          <!-- Mobile Hamburger Button -->
-          <button id="mobile-menu-btn" aria-label="Toggle Mobile Navigation" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
+  <!-- =====================================================================
+       STICKY GLASSMORPHIC NAVIGATION BAR
+       ===================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <div class="brand-logo">
+          <div class="brand-logo-inner">ZB</div>
         </div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">Zubayer<span>.dev</span></span>
+          <span class="brand-sub">TTC '17 • AI &amp; Full-Stack</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#insights">Insights</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-btn" class="icon-btn" aria-label="Toggle Dark or Light Mode" title="Switch Theme">
+          <!-- Sun / Moon Inline SVG -->
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button onclick="openModal('resume-modal')" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Resume</span>
+        </button>
+
+        <button id="mobile-menu-toggle" class="icon-btn mobile-toggle" aria-label="Open Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- Mobile Responsive Drawer -->
-    <div id="mobile-drawer" class="hidden md:hidden border-t border-slate-200 dark:border-white/10 bg-white/95 dark:bg-obsidian/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-1.5 shadow-2xl">
-      <a href="#about" onclick="closeMobileDrawer()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">About & Background</a>
-      <a href="#skills" onclick="closeMobileDrawer()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">High-Demand Skills</a>
-      <a href="#projects" onclick="closeMobileDrawer()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Featured Projects</a>
-      <a href="#journey" onclick="closeMobileDrawer()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Education & Journey</a>
-      <a href="#insights" onclick="closeMobileDrawer()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Technical Insights</a>
-      <a href="#contact" onclick="closeMobileDrawer()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5">Contact Me</a>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="#about" onclick="closeMobileMenu()">About &amp; Background</a>
+      <a href="#skills" onclick="closeMobileMenu()">High-Demand Skills</a>
+      <a href="#projects" onclick="closeMobileMenu()">Featured Projects</a>
+      <a href="#insights" onclick="closeMobileMenu()">Technical Insights</a>
+      <a href="#journey" onclick="closeMobileMenu()">TTC '17 &amp; Career Journey</a>
+      <a href="#contact" onclick="closeMobileMenu()">Contact Me</a>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- 1. JAW-DROPPING HERO SECTION WITH UPLOADED PORTRAIT                   -->
-  <!-- ===================================================================== -->
-  <section id="hero" class="relative mesh-bg bg-grid pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32 overflow-hidden">
-    <!-- Subtle Ambient Light Orbs -->
-    <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-1/3 -right-24 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- =====================================================================
+       1. HERO SECTION WITH UPLOADED PORTRAIT
+       ===================================================================== -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span class="pill-highlight">Technical Training Center (TTC) '17</span>
+          <span>•</span>
+          <span>AI, Full-Stack &amp; Security Builder</span>
+        </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <h1 class="hero-title">
+          Hi, I'm <span class="gradient-text">Zubayer</span>
+        </h1>
 
-        <!-- Left Editorial Column -->
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <!-- Academic & Availability Pill -->
-          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 backdrop-blur-md text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span class="text-cyan-600 dark:text-cyan-400 font-semibold">Faridpur Zila School '17</span>
-            <span class="text-slate-400">•</span>
-            <span>AI, Full-Stack & Security Builder</span>
+        <div class="typing-wrapper">
+          <span class="typing-prefix">$</span>
+          <span id="typing-text">AI &amp; LLM Solutions Engineer</span>
+          <span class="cursor"></span>
+        </div>
+
+        <p class="hero-bio">
+          A proud alumnus of <strong>Technical Training Center (TTC) (SSC Batch 2017)</strong>, engineering future-ready software across <strong>Generative AI &amp; LLMs</strong>, <strong>Modern Full-Stack Web</strong>, and <strong>Cybersecurity Architecture</strong>.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#projects" class="btn-primary">
+            <span>Explore My Projects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+          <button onclick="openModal('resume-modal')" class="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download / Print CV</span>
+          </button>
+        </div>
+
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val cyan">2017</div>
+            <div class="metric-label">SSC • Technical Training Center (TTC)</div>
+          </div>
+          <div>
+            <div class="metric-val violet">16+</div>
+            <div class="metric-label">High-Demand Modern Skills</div>
+          </div>
+          <div>
+            <div class="metric-val emerald">100%</div>
+            <div class="metric-label">Production-Grade Focus</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portrait Showcase Card -->
+      <div class="portrait-stage">
+        <div class="portrait-glow"></div>
+
+        <!-- Floating Skill Chip 1 -->
+        <div class="floating-chip chip-top">
+          <div class="chip-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+              <circle cx="12" cy="5" r="2"></circle>
+              <path d="M12 7v4"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="chip-title">GenAI &amp; Agents</div>
+            <div class="chip-sub">LLMs • RAG • Python</div>
+          </div>
+        </div>
+
+        <!-- Main Image Card -->
+        <div class="portrait-card">
+          <div class="portrait-frame">
+            <img
+              src="https://i.ibb.co.com/JwNQVbwv/photo-2026-12-15-19-40-15.jpg"
+              alt="Zubayer - AI & Full-Stack Engineer"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22750%22 viewBox=%220 0 600 750%22><rect width=%22600%22 height=%22750%22 fill=%22%230f172a%22/><circle cx=%22300%22 cy=%22280%22 r=%22110%22 fill=%22%2306b6d4%22 opacity=%220.25%22/><text x=%22300%22 y=%22305%22 font-family=%22sans-serif%22 font-size=%2276%22 font-weight=%22bold%22 fill=%22%2322d3ee%22 text-anchor=%22middle%22>ZB</text><text x=%22300%22 y=%22450%22 font-family=%22sans-serif%22 font-size=%2228%22 fill=%22%23f8fafc%22 text-anchor=%22middle%22>Zubayer • TTC 2017</text></svg>';"
+            />
+            <div class="portrait-overlay">
+              <div>
+                <div class="portrait-name">Zubayer</div>
+                <div class="portrait-edu">SSC 2017 • Technical Training Center (TTC)</div>
+              </div>
+              <span class="avail-tag">Available</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Skill Chip 2 -->
+        <div class="floating-chip chip-bottom">
+          <div class="chip-icon violet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="chip-title">Full-Stack &amp; Security</div>
+            <div class="chip-sub">Next.js • Cloud • Zero-Trust</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. ABOUT & IDENTITY SECTION
+       ===================================================================== -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="card">
+          <span class="eyebrow">01 // About Me</span>
+          <h2 class="section-title" style="margin-bottom: 1rem;">
+            Rooted in Technical Excellence at TTC, Built for the AI Era.
+          </h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+            My technical journey began at <strong style="color: var(--text-primary);">Technical Training Center (TTC)</strong>, where I passed my <strong style="color: var(--accent-cyan);">SSC in 2017</strong>. That hands-on foundation in analytical thinking, science, and engineering discipline shaped how I solve complex problems today.
+          </p>
+          <p style="color: var(--text-secondary);">
+            I focus on the highest-demand technologies of the modern era—combining <strong style="color: var(--text-primary);">Generative AI &amp; LLM Automation</strong>, <strong style="color: var(--text-primary);">Full-Stack Web Engineering</strong>, and <strong style="color: var(--text-primary);">Cybersecurity &amp; Cloud Defense</strong> to build fast, resilient, and impactful digital products.
+          </p>
+        </div>
+
+        <div class="about-stack">
+          <div class="card about-highlight">
+            <div class="highlight-badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="eyebrow" style="margin-bottom: 0.2rem;">Academic Milestone</span>
+              <h3 style="font-size: 1.12rem; font-weight: 700;">Technical Training Center (TTC)</h3>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.3rem;">
+                Completed SSC in 2017 from Technical Training Center (TTC), mastering practical technical fundamentals and disciplined problem solving.
+              </p>
+            </div>
           </div>
 
-          <!-- Main Headline -->
-          <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
-            Hi, I'm <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400">Zubayer</span>
-          </h1>
-
-          <!-- Dynamic Typing Role Subtitle -->
-          <div class="font-mono text-lg sm:text-2xl font-semibold text-slate-700 dark:text-slate-200 min-h-[2.25rem] flex items-center justify-center lg:justify-start">
-            <span class="text-cyan-500 mr-2.5">$</span>
-            <span id="typing-role" class="typing-cursor"></span>
+          <div class="card about-highlight">
+            <div class="highlight-badge violet">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <div>
+              <span class="eyebrow" style="color: var(--accent-violet); margin-bottom: 0.2rem;">Modern Tech Specialization</span>
+              <h3 style="font-size: 1.12rem; font-weight: 700;">AI + Full-Stack + Cyber Defense</h3>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.3rem;">
+                Bridging intelligent AI agents with high-speed React/Next.js web platforms and zero-trust security architecture.
+              </p>
+            </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <!-- Value Proposition Bio -->
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            A proud alumnus of <strong class="text-slate-900 dark:text-white font-semibold">Faridpur Zila School (SSC 2017)</strong>, engineering next-generation digital solutions at the intersection of <span class="text-cyan-600 dark:text-cyan-400 font-medium">Generative AI</span>, <span class="text-violet-600 dark:text-violet-400 font-medium">Modern Full-Stack Web</span>, and <span class="text-emerald-600 dark:text-emerald-400 font-medium">Cybersecurity</span>.
+  <!-- =====================================================================
+       3. HIGH-DEMAND MODERN SKILLS BENTO GRID
+       ===================================================================== -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">02 // High-Demand Capabilities</span>
+        <h2 class="section-title">Modern Tech Stack &amp; Core Skills</h2>
+        <p class="section-desc">
+          Engineered around the most sought-after skills in today’s global tech industry—from LLM pipelines to full-stack architecture and cloud security.
+        </p>
+      </div>
+
+      <div id="skills-grid" class="skills-grid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. FILTERABLE PROJECT SHOWCASE
+       ===================================================================== -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">03 // Selected Engineering Work</span>
+        <h2 class="section-title">Featured Projects &amp; Case Studies</h2>
+      </div>
+
+      <div class="projects-toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="project-search" type="text" class="search-input" placeholder="Search projects or technologies..." />
+        </div>
+
+        <div id="filter-pills" class="filter-pills"></div>
+      </div>
+
+      <div id="projects-grid" class="projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. TECHNICAL INSIGHTS / ARTICLES
+       ===================================================================== -->
+  <section id="insights" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">04 // Technical Writing</span>
+        <h2 class="section-title">Insights &amp; Architecture Notes</h2>
+        <p class="section-desc">Click any article card to open the full technical breakdown and code implementation.</p>
+      </div>
+
+      <div id="insights-grid" class="insights-grid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. EDUCATION & CAREER JOURNEY TIMELINE (TTC 2017 -> NOW)
+       ===================================================================== -->
+  <section id="journey" class="section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">05 // Academic &amp; Career Evolution</span>
+        <h2 class="section-title">Education &amp; Milestones</h2>
+        <p class="section-desc">
+          From passing SSC at Technical Training Center (TTC) in 2017 to building modern AI, Full-Stack Web, and Cybersecurity solutions.
+        </p>
+      </div>
+
+      <div id="timeline-container" class="timeline"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. CONTACT SECTION & FOOTER
+       ===================================================================== -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <span class="eyebrow">06 // Let's Connect</span>
+          <h2 class="section-title" style="color: #ffffff; margin-bottom: 1rem;">
+            Ready to Build Something Extraordinary?
+          </h2>
+          <p style="color: #cbd5e1; font-size: 0.95rem;">
+            Looking for an AI solutions builder, a full-stack web developer, or a security-focused technical collaborator? Send a direct message below.
           </p>
 
-          <!-- Primary CTA Buttons -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-            <a href="#projects" class="px-7 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-obsidian font-bold text-sm sm:text-base shadow-xl shadow-cyan-500/10 hover:scale-[1.02] active:scale-[0.99] transition-all flex items-center gap-2">
-              <span>Explore My Work</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-            </a>
-
-            <button onclick="openResumeModal()" class="px-7 py-3.5 rounded-2xl bg-white/80 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-900 dark:text-white font-semibold text-sm sm:text-base backdrop-blur-md transition-all flex items-center gap-2">
-              <i data-lucide="download" class="w-4 h-4 text-cyan-500"></i>
-              <span>Download / Print CV</span>
-            </button>
-          </div>
-
-          <!-- Social & Quick Connect Strip -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-4">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="p-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-cyan-500 hover:border-cyan-500/40 transition-all">
-              <i data-lucide="github" class="w-5 h-5"></i>
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="p-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-cyan-500 hover:border-cyan-500/40 transition-all">
-              <i data-lucide="linkedin" class="w-5 h-5"></i>
-            </a>
-            <button onclick="copyEmailAddress()" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-mono text-slate-600 dark:text-slate-300 hover:border-cyan-500/40 transition-all flex items-center gap-2">
-              <i data-lucide="mail" class="w-4 h-4 text-cyan-500"></i>
-              <span>zubayer.dev@gmail.com</span>
-              <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Portrait Showcase Column (Using Uploaded Photo) -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-[360px] sm:max-w-[400px] group">
-            <!-- Outer Gradient Glow Frame -->
-            <div class="absolute -inset-1 rounded-[2rem] bg-gradient-to-tr from-cyan-500 via-violet-600 to-emerald-400 opacity-60 blur-xl group-hover:opacity-90 transition-opacity duration-500"></div>
-
-            <!-- Main Glassmorphic Portrait Card -->
-            <div class="relative rounded-[2rem] bg-slate-900 border border-white/15 p-3 shadow-2xl overflow-hidden">
-              <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/5] bg-slate-950">
-                <img
-                  src="https://i.ibb.co.com/JwNQVbwv/photo-2026-12-15-19-40-15.jpg"
-                  alt="Zubayer - AI & Full-Stack Engineer"
-                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                  onerror="this.src='https://placehold.co/600x750/0d1324/06b6d4?text=Zubayer'"
-                />
-                <!-- Subtle Bottom Gradient Vignette -->
-                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"></div>
-
-                <!-- Bottom Info Inside Portrait -->
-                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-                  <div>
-                    <p class="font-display font-bold text-lg leading-tight">Zubayer</p>
-                    <p class="text-xs text-cyan-400 font-mono">SSC 2017 • Faridpur Zila School</p>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 backdrop-blur-md">
-                    Available
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Floating Glass Badge 1 (Top Left) -->
-            <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/90 dark:bg-cardDark/90 border border-slate-200 dark:border-white/15 shadow-xl backdrop-blur-md absolute -left-6 top-8 animate-float">
-              <div class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center">
-                <i data-lucide="bot" class="w-4 h-4"></i>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
               </div>
               <div>
-                <p class="text-xs font-bold text-slate-900 dark:text-white">GenAI & Agents</p>
-                <p class="text-[10px] text-slate-500 dark:text-slate-400">LLMs • RAG • Python</p>
+                <div style="font-size: 0.75rem; color: #94a3b8;">Direct Email (Click to Copy)</div>
+                <button onclick="copyEmail()" style="color: #ffffff; font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem;">
+                  zubayer.dev@gmail.com
+                </button>
               </div>
             </div>
 
-            <!-- Floating Glass Badge 2 (Bottom Right) -->
-            <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/90 dark:bg-cardDark/90 border border-slate-200 dark:border-white/15 shadow-xl backdrop-blur-md absolute -right-5 bottom-16 animate-float-delayed">
-              <div class="w-8 h-8 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center">
-                <i data-lucide="shield-check" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <p class="text-xs font-bold text-slate-900 dark:text-white">Full-Stack & Security</p>
-                <p class="text-[10px] text-slate-500 dark:text-slate-400">Next.js • Cloud • Zero-Trust</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 2. ABOUT & IDENTITY BENTO STRIP                                       -->
-  <!-- ===================================================================== -->
-  <section id="about" class="py-20 border-t border-slate-200/80 dark:border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-
-        <!-- Main Story Card -->
-        <div class="lg:col-span-7 spotlight-card rounded-3xl bg-white dark:bg-cardDark border border-slate-200/80 dark:border-white/10 p-7 sm:p-9 shadow-sm flex flex-col justify-between">
-          <div class="space-y-4">
-            <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">01 // About Me</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-              Rooted in Excellence at Faridpur Zila School, Engineered for the AI Era.
-            </h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              My journey in analytical problem-solving began at <strong class="text-slate-900 dark:text-white">Faridpur Zila School</strong>, where I completed my <strong class="text-cyan-600 dark:text-cyan-400">SSC in 2017</strong>. That strong foundation in mathematics, science, and disciplined thinking sparked my passion for building technology that solves real-world problems at scale.
-            </p>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Today, I specialize in the highest-demand domains of modern computing—combining <strong class="text-slate-900 dark:text-white">Generative AI & Autonomous Agents</strong>, <strong class="text-slate-900 dark:text-white">Full-Stack Web Engineering</strong>, and <strong class="text-slate-900 dark:text-white">Cybersecurity Architecture</strong> to craft fast, resilient, and visually striking software.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-3 gap-4 pt-6 mt-6 border-t border-slate-200/80 dark:border-white/10">
-            <div>
-              <p class="font-display text-2xl sm:text-3xl font-bold text-cyan-500">2017</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">SSC • Faridpur Zila School</p>
-            </div>
-            <div>
-              <p class="font-display text-2xl sm:text-3xl font-bold text-violet-500">16+</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">High-Demand Tech Skills</p>
-            </div>
-            <div>
-              <p class="font-display text-2xl sm:text-3xl font-bold text-emerald-500">100%</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Production Focus</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Quick Highlights Bento Stack -->
-        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
-          <div class="spotlight-card rounded-3xl bg-white dark:bg-cardDark border border-slate-200/80 dark:border-white/10 p-6 flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center shrink-0">
-              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <span class="text-xs font-mono text-cyan-500 font-semibold">Academic Foundation</span>
-              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-0.5">Faridpur Zila School</h3>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-                Passed SSC in 2017 from one of Bangladesh's most prestigious institutions, building a lifelong habit of analytical rigor and leadership.
-              </p>
-            </div>
-          </div>
-
-          <div class="spotlight-card rounded-3xl bg-white dark:bg-cardDark border border-slate-200/80 dark:border-white/10 p-6 flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-violet-500/10 text-violet-500 flex items-center justify-center shrink-0">
-              <i data-lucide="cpu" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <span class="text-xs font-mono text-violet-500 font-semibold">2026 Tech Stack Focus</span>
-              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-0.5">AI + Web + Cyber Defense</h3>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-                Bridging intelligent LLM workflows with high-speed React/Next.js interfaces and hardened cloud security.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 3. HIGH-DEMAND MODERN SKILLS (BENTO GRID + PROFICIENCY BARS)          -->
-  <!-- ===================================================================== -->
-  <section id="skills" class="py-20 bg-slate-100/60 dark:bg-white/[0.02] border-t border-slate-200/80 dark:border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="max-w-2xl mb-12">
-        <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">02 // High-Demand Capabilities</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
-          Modern Skills Built for Today's Global Tech Industry
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3">
-          Focused on the most sought-after engineering disciplines—from Generative AI and full-stack web architecture to cybersecurity and workflow automation.
-        </p>
-      </div>
-
-      <!-- 4-Card Bento Grid -->
-      <div id="skills-bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Populated dynamically via JS for crisp consistency -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 4. FEATURED PROJECTS SHOWCASE (FILTERABLE + CASE STUDY MODAL)         -->
-  <!-- ===================================================================== -->
-  <section id="projects" class="py-20 border-t border-slate-200/80 dark:border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div>
-          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">03 // Selected Engineering Work</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
-            Featured Projects & Case Studies
-          </h2>
-        </div>
-
-        <!-- Search & Category Filter Bar -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <div class="relative">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input
-              type="text"
-              id="project-search-input"
-              placeholder="Search projects or stack..."
-              class="w-full sm:w-64 pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-cardDark border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
-            />
-          </div>
-          <div id="project-category-pills" class="flex flex-wrap gap-1.5">
-            <!-- Rendered via JS -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Projects Grid -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
-        <!-- Rendered via JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 5. EDUCATION & MILESTONE TIMELINE (FARIDPUR ZILA SCHOOL 2017 -> NOW)  -->
-  <!-- ===================================================================== -->
-  <section id="journey" class="py-20 bg-slate-100/60 dark:bg-white/[0.02] border-t border-slate-200/80 dark:border-white/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">04 // Academic & Tech Evolution</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
-          Education & Career Milestones
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3">
-          From passing SSC at Faridpur Zila School in 2017 to mastering modern AI, Full-Stack Web, and Cybersecurity engineering. Click any milestone to expand details.
-        </p>
-      </div>
-
-      <div id="journey-timeline" class="relative border-l-2 border-cyan-500/30 ml-3 sm:ml-6 space-y-7">
-        <!-- Rendered via JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 6. TECHNICAL INSIGHTS & ARTICLES (INTERACTIVE READER MODAL)           -->
-  <!-- ===================================================================== -->
-  <section id="insights" class="py-20 border-t border-slate-200/80 dark:border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-        <div>
-          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">05 // Knowledge Sharing</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
-            Technical Insights & Notes
-          </h2>
-        </div>
-        <p class="text-sm text-slate-500 dark:text-slate-400">Click any article to read full architectural breakdowns & code snippets.</p>
-      </div>
-
-      <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Rendered via JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 7. GITHUB OPEN-SOURCE & CONTRIBUTION HEATMAP                          -->
-  <!-- ===================================================================== -->
-  <section id="github-activity" class="py-20 bg-slate-100/60 dark:bg-white/[0.02] border-t border-slate-200/80 dark:border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <span class="text-xs font-mono font-bold uppercase tracking-widest text-emerald-500">06 // Code & Consistency</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
-            Open-Source & Contribution Activity
-          </h2>
-        </div>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-cardDark border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-semibold hover:border-cyan-500/50 transition-all self-start">
-          <i data-lucide="github" class="w-4 h-4"></i>
-          <span>@zubayer-dev</span>
-        </a>
-      </div>
-
-      <!-- Visual Contribution Heatmap -->
-      <div class="p-6 rounded-3xl bg-white dark:bg-cardDark border border-slate-200/80 dark:border-white/10 mb-6">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-mono text-slate-500 dark:text-slate-400">1,180+ Contributions in the Last Year</span>
-          <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
-            <span>Less</span>
-            <span class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-white/5"></span>
-            <span class="w-3 h-3 rounded-sm bg-emerald-300 dark:bg-emerald-900"></span>
-            <span class="w-3 h-3 rounded-sm bg-emerald-400 dark:bg-emerald-700"></span>
-            <span class="w-3 h-3 rounded-sm bg-emerald-500"></span>
-            <span>More</span>
-          </div>
-        </div>
-        <div id="contribution-heatmap" class="grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto pb-2"></div>
-      </div>
-
-      <!-- Highlighted Open Source Repos -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="spotlight-card p-5 rounded-2xl bg-white dark:bg-cardDark border border-slate-200/80 dark:border-white/10 hover:border-cyan-500/40 transition-all group">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-sm font-bold text-cyan-600 dark:text-cyan-400 group-hover:underline">agentic-rag-core</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400"></i>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400">High-speed hybrid vector + BM25 retrieval engine with autonomous tool-calling agents in Python.</p>
-          <div class="flex items-center gap-4 mt-4 text-xs font-mono text-slate-500">
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>Python</span>
-            <span>★ 142</span>
-          </div>
-        </a>
-
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="spotlight-card p-5 rounded-2xl bg-white dark:bg-cardDark border border-slate-200/80 dark:border-white/10 hover:border-cyan-500/40 transition-all group">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-sm font-bold text-violet-600 dark:text-violet-400 group-hover:underline">zerotrust-net-guard</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400"></i>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400">Lightweight Linux & API security auditing toolkit for detecting misconfigurations and anomalous traffic.</p>
-          <div class="flex items-center gap-4 mt-4 text-xs font-mono text-slate-500">
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-400"></span>Security</span>
-            <span>★ 98</span>
-          </div>
-        </a>
-
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="spotlight-card p-5 rounded-2xl bg-white dark:bg-cardDark border border-slate-200/80 dark:border-white/10 hover:border-cyan-500/40 transition-all group">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400 group-hover:underline">nextgen-ui-kit</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400"></i>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400">Accessible, glassmorphic React & Tailwind CSS design primitives optimized for 100/100 Lighthouse scores.</p>
-          <div class="flex items-center gap-4 mt-4 text-xs font-mono text-slate-500">
-            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>TypeScript</span>
-            <span>★ 86</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 8. CONTACT SECTION & FOOTER                                           -->
-  <!-- ===================================================================== -->
-  <section id="contact" class="py-20 border-t border-slate-200/80 dark:border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="rounded-[2.25rem] bg-gradient-to-br from-slate-900 via-[#0c1428] to-slate-950 border border-white/10 p-8 sm:p-12 lg:p-14 text-white shadow-2xl relative overflow-hidden">
-        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 relative z-10">
-          <!-- Left Contact Details -->
-          <div class="lg:col-span-5 space-y-6">
-            <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-400">07 // Let's Collaborate</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
-              Ready to Build Something Extraordinary?
-            </h2>
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Whether you're looking for an AI engineer, a modern full-stack web developer, or a security-minded technical partner—let's connect and turn bold ideas into reality.
-            </p>
-
-            <div class="space-y-4 pt-2">
-              <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-cyan-400">
-                  <i data-lucide="mail" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <p class="text-xs text-slate-400">Direct Email</p>
-                  <button onclick="copyEmailAddress()" class="text-sm font-mono font-semibold hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-                    <span>zubayer.dev@gmail.com</span>
-                    <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
-                  </button>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-violet-400">
-                  <i data-lucide="map-pin" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <p class="text-xs text-slate-400">Location</p>
-                  <p class="text-sm font-semibold">Faridpur / Dhaka, Bangladesh (Open to Remote)</p>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400">
-                  <i data-lucide="award" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <p class="text-xs text-slate-400">Alma Mater</p>
-                  <p class="text-sm font-semibold">Faridpur Zila School (SSC Batch 2017)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Interactive Contact Form -->
-          <div class="lg:col-span-7">
-            <form onsubmit="handleContactMessage(event)" class="space-y-4 bg-white/[0.04] border border-white/10 p-6 sm:p-8 rounded-3xl backdrop-blur-md">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Your Name</label>
-                  <input type="text" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Email Address</label>
-                  <input type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
-                </div>
+            <div class="contact-info-item">
+              <div class="contact-icon-wrap" style="color: #a78bfa;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Topic / Inquiry</label>
-                <input type="text" required placeholder="AI Project / Full-Stack Website / Collaboration" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+                <div style="font-size: 0.75rem; color: #94a3b8;">Alma Mater</div>
+                <div style="font-weight: 700; font-size: 0.92rem;">Technical Training Center (TTC) • SSC 2017</div>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-icon-wrap" style="color: #34d399;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Message</label>
-                <textarea rows="4" required placeholder="Tell me about your project or opportunity..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"></textarea>
+                <div style="font-size: 0.75rem; color: #94a3b8;">Location</div>
+                <div style="font-weight: 700; font-size: 0.92rem;">Bangladesh (Available Globally / Remote)</div>
               </div>
-              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition-all">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                <span>Send Message to Zubayer</span>
-              </button>
-            </form>
+            </div>
           </div>
         </div>
+
+        <form id="contact-form" class="contact-form">
+          <div class="form-row">
+            <div>
+              <label class="form-label" for="sender-name">Your Name</label>
+              <input id="sender-name" type="text" class="form-control" required placeholder="Enter your name" />
+            </div>
+            <div>
+              <label class="form-label" for="sender-email">Email Address</label>
+              <input id="sender-email" type="email" class="form-control" required placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="sender-subject">Subject</label>
+            <input id="sender-subject" type="text" class="form-control" required placeholder="AI Project / Web Development / Inquiry" />
+          </div>
+
+          <div>
+            <label class="form-label" for="sender-message">Message</label>
+            <textarea id="sender-message" rows="4" class="form-control" required placeholder="Write your message for Zubayer..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 0.85rem;">
+            <span>Send Message to Zubayer</span>
+          </button>
+        </form>
       </div>
     </div>
   </section>
 
-  <!-- Minimalist Footer -->
-  <footer class="border-t border-slate-200/80 dark:border-white/10 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+  <footer class="footer">
+    <div class="container footer-inner">
       <p>
-        <strong class="text-slate-900 dark:text-white">&copy; 2026 Zubayer.dev</strong> — Faridpur Zila School '17 • Crafted with Modern Web Precision.
+        <strong style="color: var(--text-primary);">&copy; 2026 Zubayer.dev</strong> — Technical Training Center (TTC) '17 • Crafted for the Modern Web.
       </p>
-      <div class="flex items-center gap-6">
-        <a href="#hero" class="hover:text-cyan-500 transition-colors">Back to Top</a>
-        <a href="#projects" class="hover:text-cyan-500 transition-colors">Projects</a>
-        <button onclick="openResumeModal()" class="hover:text-cyan-500 transition-colors font-medium">Printable CV</button>
+      <div style="display: flex; gap: 1.25rem;">
+        <a href="#hero">Top</a>
+        <a href="#projects">Projects</a>
+        <button onclick="openModal('resume-modal')" style="color: var(--accent-cyan); font-weight: 700;">Printable CV</button>
       </div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODALS: PROJECT CASE STUDY, ARTICLE READER & PRINTABLE CV             -->
-  <!-- ===================================================================== -->
+  <!-- =====================================================================
+       MODALS: PROJECT DETAIL, ARTICLE READER & PRINTABLE CV
+       ===================================================================== -->
 
   <!-- 1. Project Case Study Modal -->
-  <div id="project-case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
-    <div class="bg-white dark:bg-cardDark rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-white/15 shadow-2xl">
-      <div id="case-modal-banner" class="h-44 sm:h-56 p-6 sm:p-8 flex flex-col justify-between relative bg-gradient-to-br from-cyan-600 to-violet-700 text-white">
-        <button onclick="closeModal('project-case-modal')" class="self-end p-2 rounded-full bg-black/30 hover:bg-black/50 text-white transition-colors">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-        <div>
-          <span id="case-modal-category" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/30 backdrop-blur-md"></span>
-          <h3 id="case-modal-title" class="font-display text-2xl sm:text-3xl font-bold mt-2"></h3>
+  <div id="project-modal" class="modal-backdrop" onclick="backdropClose(event, 'project-modal')">
+    <div class="modal-panel">
+      <div id="pm-banner" class="project-banner grad-cyan" style="min-height: 180px;">
+        <div class="banner-top">
+          <span id="pm-category" class="banner-cat"></span>
+          <button onclick="closeModal('project-modal')" class="modal-close" style="background: rgba(0,0,0,0.35); color: #fff;">✕</button>
         </div>
+        <h3 id="pm-title" class="project-title" style="font-size: 1.65rem;"></h3>
       </div>
 
-      <div class="p-6 sm:p-8 space-y-6">
-        <p id="case-modal-desc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div style="padding: 1.75rem;">
+        <p id="pm-summary" style="color: var(--text-secondary); font-size: 0.96rem;"></p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl bg-cyan-500/5 border border-cyan-500/20">
-            <h4 class="text-xs font-mono font-bold uppercase text-cyan-600 dark:text-cyan-400 mb-1.5 flex items-center gap-1.5">
-              <i data-lucide="layers" class="w-4 h-4"></i> System Architecture
-            </h4>
-            <p id="case-modal-arch" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        <div class="arch-grid">
+          <div class="arch-box">
+            <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; margin-bottom: 0.35rem;">
+              System Architecture
+            </div>
+            <p id="pm-arch" style="font-size: 0.86rem; color: var(--text-primary);"></p>
           </div>
-          <div class="p-4 rounded-2xl bg-violet-500/5 border border-violet-500/20">
-            <h4 class="text-xs font-mono font-bold uppercase text-violet-600 dark:text-violet-400 mb-1.5 flex items-center gap-1.5">
-              <i data-lucide="zap" class="w-4 h-4"></i> Key Impact & Solution
-            </h4>
-            <p id="case-modal-impact" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+          <div class="arch-box violet">
+            <div style="font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--accent-violet); text-transform: uppercase; margin-bottom: 0.35rem;">
+              Challenges Solved &amp; Impact
+            </div>
+            <p id="pm-impact" style="font-size: 0.86rem; color: var(--text-primary);"></p>
           </div>
         </div>
 
-        <div>
-          <p class="text-xs font-mono uppercase text-slate-400 mb-2">Technologies Used</p>
-          <div id="case-modal-tags" class="flex flex-wrap gap-2"></div>
-        </div>
+        <div id="pm-tags" class="tag-list" style="border-top: none; padding-top: 0; margin-bottom: 1.25rem;"></div>
 
-        <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200 dark:border-white/10">
-          <a id="case-modal-live" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition-colors">
-            <i data-lucide="external-link" class="w-4 h-4"></i> Live Preview
-          </a>
-          <a id="case-modal-code" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white/10 hover:bg-slate-800 dark:hover:bg-white/15 text-white font-semibold text-sm flex items-center gap-2 transition-colors">
-            <i data-lucide="github" class="w-4 h-4"></i> Source Repository
-          </a>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <a id="pm-live" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">Live Demo</a>
+          <a id="pm-repo" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub Repository</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 2. Technical Insight Reader Modal -->
-  <div id="insight-reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
-    <div class="bg-white dark:bg-cardDark rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto border border-slate-200 dark:border-white/15 p-6 sm:p-9 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4 mb-5">
-        <div class="flex items-center gap-2.5 text-xs font-mono">
-          <span id="reader-category" class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold"></span>
-          <span id="reader-time" class="text-slate-400"></span>
+  <!-- 2. Article Reader Modal -->
+  <div id="article-modal" class="modal-backdrop" onclick="backdropClose(event, 'article-modal')">
+    <div class="modal-panel" style="padding: 1.85rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+        <div style="display: flex; align-items: center; gap: 0.65rem; font-family: var(--font-mono); font-size: 0.78rem;">
+          <span id="am-cat" class="insight-cat"></span>
+          <span id="am-time" style="color: var(--text-muted);"></span>
         </div>
-        <button onclick="closeModal('insight-reader-modal')" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <button onclick="closeModal('article-modal')" class="modal-close">✕</button>
       </div>
-      <h3 id="reader-title" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4"></h3>
-      <div id="reader-body" class="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></div>
+      <h3 id="am-title" style="font-size: 1.5rem; font-weight: 800; line-height: 1.28; margin-bottom: 1rem;"></h3>
+      <div id="am-body" style="color: var(--text-secondary); font-size: 0.95rem; display: flex; flex-direction: column; gap: 0.9rem;"></div>
     </div>
   </div>
 
-  <!-- 3. Executive Printable Resume Modal (Includes Uploaded Photo & FZS 2017) -->
-  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
-    <div class="bg-white text-slate-900 rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-10">
-      <!-- Non-Printable Action Bar -->
-      <div class="no-print flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
-        <span class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-600">Executive Curriculum Vitae</span>
-        <div class="flex items-center gap-2">
-          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">
-            <i data-lucide="printer" class="w-4 h-4"></i> Print / Save PDF
-          </button>
-          <button onclick="closeModal('resume-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-600">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
+  <!-- 3. Printable Resume Modal -->
+  <div id="resume-modal" class="modal-backdrop" onclick="backdropClose(event, 'resume-modal')">
+    <div class="modal-panel" style="background: #ffffff; color: #0f172a; padding: 1.75rem;">
+      <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1.25rem;">
+        <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #0891b2; text-transform: uppercase;">Executive Curriculum Vitae</span>
+        <div style="display: flex; gap: 0.5rem;">
+          <button onclick="window.print()" class="btn-primary">Print / Save PDF</button>
+          <button onclick="closeModal('resume-modal')" class="modal-close" style="background: #f1f5f9; color: #0f172a;">✕</button>
         </div>
       </div>
 
-      <!-- Printable A4-Ready CV Sheet -->
-      <div id="printable-resume" class="space-y-6 text-sm">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b-2 border-slate-900 pb-5">
-          <div class="flex items-center gap-4">
+      <div id="printable-cv" class="resume-sheet" style="padding: 0.5rem;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 2px solid #0f172a; padding-bottom: 1.25rem; margin-bottom: 1.25rem;">
+          <div style="display: flex; align-items: center; gap: 1rem;">
             <img
               src="https://i.ibb.co.com/JwNQVbwv/photo-2026-12-15-19-40-15.jpg"
-              alt="Zubayer Portrait"
-              class="w-20 h-20 rounded-2xl object-cover object-top border border-slate-300"
-              onerror="this.onerror=null;this.src='https://placehold.co/200x200/0d1324/06b6d4?text=ZB';"
+              alt="Zubayer"
+              style="width: 78px; height: 78px; border-radius: 16px; object-fit: cover; object-position: top; border: 1px solid #cbd5e1;"
+              onerror="this.style.display='none'"
             />
             <div>
-              <h1 class="font-display text-3xl font-extrabold tracking-tight text-slate-900">ZUBAYER</h1>
-              <p class="text-cyan-700 font-semibold">AI & LLM Solutions Engineer • Full-Stack Web Architect • Cybersecurity</p>
-              <p class="text-xs text-slate-600 mt-0.5">Faridpur Zila School (SSC Batch 2017) • Bangladesh</p>
+              <h1 style="font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em;">ZUBAYER</h1>
+              <p style="color: #0891b2; font-weight: 700; font-size: 0.92rem;">AI &amp; LLM Engineer • Full-Stack Web Developer • Cybersecurity</p>
+              <p style="color: #475569; font-size: 0.82rem;">Technical Training Center (TTC) • SSC Batch 2017</p>
             </div>
           </div>
-          <div class="text-xs text-slate-600 sm:text-right space-y-0.5 font-mono">
-            <p>zubayer.dev@gmail.com</p>
-            <p>github.com/zubayer-dev</p>
-            <p>linkedin.com/in/zubayer-dev</p>
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; color: #475569;">
+            <div>zubayer.dev@gmail.com</div>
+            <div>github.com/zubayer-dev</div>
+            <div>Bangladesh (Remote Ready)</div>
           </div>
         </div>
 
-        <div>
-          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">Executive Profile</h2>
-          <p class="text-slate-700 leading-relaxed">
-            Forward-thinking technologist and proud alumnus of Faridpur Zila School (SSC 2017), specializing in high-demand modern engineering: Generative AI & RAG agent pipelines, full-stack React/Next.js web platforms, and zero-trust cybersecurity architecture.
+        <div style="margin-bottom: 1.25rem;">
+          <h2 style="font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 0.4rem;">Profile Summary</h2>
+          <p style="font-size: 0.88rem; color: #334155;">
+            Results-driven technologist and alumnus of Technical Training Center (TTC) (SSC Batch 2017), specializing in high-demand modern engineering: Generative AI &amp; RAG agents, React/Next.js full-stack web applications, workflow automation, and zero-trust cybersecurity.
           </p>
         </div>
 
-        <div>
-          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">High-Demand Technical Competencies</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
-            <p><strong>AI & GenAI:</strong> Python, LLMs, RAG Pipelines, AI Agents, Prompt Engineering, Machine Learning</p>
-            <p><strong>Full-Stack Web:</strong> React, Next.js, TypeScript, Node.js, Tailwind CSS, REST & GraphQL APIs</p>
-            <p><strong>Cybersecurity & Cloud:</strong> Linux Hardening, Network Security, Zero-Trust, AWS/Vercel, Pentesting Basics</p>
-            <p><strong>Automation & Data:</strong> Workflow Automation, SQL/NoSQL, Git/GitHub CI/CD, API Integrations</p>
+        <div style="margin-bottom: 1.25rem;">
+          <h2 style="font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 0.5rem;">Core Technical Competencies</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; font-size: 0.84rem; color: #1e293b;">
+            <div><strong>AI &amp; GenAI:</strong> Python, LLMs, RAG Pipelines, AI Agents, Prompt Engineering</div>
+            <div><strong>Full-Stack Web:</strong> React, Next.js, TypeScript, Node.js, REST &amp; GraphQL</div>
+            <div><strong>Cybersecurity:</strong> Linux Hardening, Network Defense, Zero-Trust Auth, Cloud</div>
+            <div><strong>Automation &amp; Data:</strong> API Workflows, SQL/NoSQL, Git/GitHub CI/CD</div>
           </div>
         </div>
 
         <div>
-          <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Education & Milestones</h2>
-          <div class="space-y-2.5 text-xs">
-            <div class="flex justify-between">
-              <div>
-                <p class="font-bold text-slate-900">AI, Full-Stack & Cloud Security Specialization</p>
-                <p class="text-slate-600">Independent Research, Production Systems & Open-Source Engineering</p>
-              </div>
-              <span class="font-mono text-slate-500">2022 – Present</span>
+          <h2 style="font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 0.5rem;">Education &amp; Milestones</h2>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem;">
+            <div>
+              <strong>AI, Full-Stack Web &amp; Cloud Security Specialization</strong>
+              <div style="color: #475569; font-size: 0.8rem;">Applied Software Engineering &amp; Production Systems</div>
             </div>
-            <div class="flex justify-between">
-              <div>
-                <p class="font-bold text-slate-900">Secondary School Certificate (SSC) — Science Group</p>
-                <p class="text-slate-600">Faridpur Zila School, Faridpur</p>
-              </div>
-              <span class="font-mono text-slate-500">Passed 2017</span>
+            <span style="font-family: var(--font-mono); color: #64748b;">2022 – Present</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+            <div>
+              <strong>Secondary School Certificate (SSC)</strong>
+              <div style="color: #475569; font-size: 0.8rem;">Technical Training Center (TTC)</div>
             </div>
+            <span style="font-family: var(--font-mono); color: #64748b;">Passed 2017</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: INTERACTIVITY, DATA & ANIMATIONS                          -->
-  <!-- ===================================================================== -->
+  <!-- =====================================================================
+       DEFENSIVE SELF-CONTAINED JAVASCRIPT (ZERO EXTERNAL DEPENDENCIES)
+       ===================================================================== -->
   <script>
-    // 1. High-Demand 2026 Skills Data
-    const SKILLS_BENTO = [
-      {
-        title: 'Artificial Intelligence & GenAI',
-        subtitle: 'Building intelligent reasoning systems & autonomous workflows',
-        icon: 'bot',
-        accent: 'cyan',
-        skills: [
-          { name: 'Python & Machine Learning', level: 95 },
-          { name: 'LLMs, RAG Pipelines & Vector Search', level: 93 },
-          { name: 'AI Agents & Prompt Engineering', level: 94 }
-        ],
-        tags: ['Python', 'LangChain', 'OpenAI / Gemini API', 'FAISS', 'PyTorch']
-      },
-      {
-        title: 'Full-Stack Web Engineering',
-        subtitle: 'Ultra-fast, responsive & scalable modern web applications',
-        icon: 'code-2',
-        accent: 'violet',
-        skills: [
-          { name: 'React, Next.js & TypeScript', level: 92 },
-          { name: 'Node.js, REST & GraphQL APIs', level: 90 },
-          { name: 'Tailwind CSS & Modern UI/UX', level: 96 }
-        ],
-        tags: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Tailwind CSS']
-      },
-      {
-        title: 'Cybersecurity & Cloud Architecture',
-        subtitle: 'Hardened infrastructure, threat defense & zero-trust systems',
-        icon: 'shield-alert',
-        accent: 'emerald',
-        skills: [
-          { name: 'Network Security & Linux Hardening', level: 89 },
-          { name: 'Zero-Trust Auth & Penetration Basics', level: 87 },
-          { name: 'Cloud Deployment (AWS / Vercel)', level: 91 }
-        ],
-        tags: ['Linux', 'Zero-Trust', 'OAuth/JWT', 'AWS', 'Vercel']
-      },
-      {
-        title: 'Automation & Data Systems',
-        subtitle: 'End-to-end workflow automation & reliable data pipelines',
-        icon: 'workflow',
-        accent: 'amber',
-        skills: [
-          { name: 'Workflow & API Automation', level: 93 },
-          { name: 'SQL & NoSQL Database Architecture', level: 88 },
-          { name: 'Git, GitHub & CI/CD Pipelines', level: 92 }
-        ],
-        tags: ['PostgreSQL', 'MongoDB', 'GitHub Actions', 'Webhooks', 'Docker']
-      }
-    ];
+    (function () {
+      'use strict';
 
-    // 2. Featured Projects Data
-    const PROJECTS_DATA = [
-      {
-        id: 'p1',
-        title: 'Autonomous AI Research & RAG Assistant',
-        category: 'AI & Automation',
-        gradient: 'from-cyan-600 via-blue-700 to-indigo-800',
-        summary: 'Enterprise-grade multi-agent research assistant capable of ingesting complex PDFs, codebases, and live web data with cited, hallucination-checked answers.',
-        architecture: 'Built on Python async workers with hybrid BM25 + dense vector retrieval, semantic chunking, and streaming SSE responses to a Next.js client.',
-        impact: 'Reduced technical document synthesis time by 75% while maintaining verifiable source citations.',
-        tags: ['Python', 'AI Agents', 'RAG', 'Next.js', 'Vector DB'],
-        liveUrl: 'https://github.com',
-        codeUrl: 'https://github.com'
-      },
-      {
-        id: 'p2',
-        title: 'Zero-Trust Network & API Threat Monitor',
-        category: 'Cybersecurity',
-        gradient: 'from-emerald-600 via-teal-700 to-cyan-800',
-        summary: 'Real-time security telemetry and vulnerability auditing suite that detects anomalous API traffic, broken authentication, and Linux service exposures.',
-        architecture: 'Combines an asynchronous Python packet/log analyzer with automated rule-based anomaly scoring and instant webhook alerting.',
-        impact: 'Automatically flags OWASP API Top-10 misconfigurations prior to production deployment.',
-        tags: ['Cybersecurity', 'Python', 'Linux', 'Zero-Trust', 'REST API'],
-        liveUrl: 'https://github.com',
-        codeUrl: 'https://github.com'
-      },
-      {
-        id: 'p3',
-        title: 'Next-Gen Full-Stack Commerce & SaaS Engine',
-        category: 'Full-Stack Web',
-        gradient: 'from-violet-600 via-purple-700 to-fuchsia-800',
-        summary: 'High-conversion, edge-cached full-stack web platform featuring real-time analytics, role-based access, and sub-second page transitions.',
-        architecture: 'Engineered with React, TypeScript, Node.js, and PostgreSQL with optimistic UI updates and edge CDN caching.',
-        impact: 'Achieved 99/100 Lighthouse performance and seamless responsiveness across mobile and desktop viewports.',
-        tags: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'],
-        liveUrl: 'https://github.com',
-        codeUrl: 'https://github.com'
-      },
-      {
-        id: 'p4',
-        title: 'Smart Agri-Yield & Land Analytics Platform',
-        category: 'AI & Automation',
-        gradient: 'from-amber-500 via-orange-600 to-rose-700',
-        summary: 'Data-driven agricultural intelligence dashboard inspired by Bangladesh’s heartland—forecasting crop yield and soil health using ML models.',
-        architecture: 'Integrates weather telemetry APIs, scikit-learn predictive models, and interactive geospatial visualizations.',
-        impact: 'Empowers data-backed irrigation and seasonal crop planning with intuitive mobile-first charts.',
-        tags: ['Machine Learning', 'Python', 'Data Analytics', 'React'],
-        liveUrl: 'https://github.com',
-        codeUrl: 'https://github.com'
-      }
-    ];
+      /* -------------------------------------------------------------------
+         DATA DEFINITIONS
+         ------------------------------------------------------------------- */
+      var SKILLS_DATA = [
+        {
+          title: 'Artificial Intelligence & GenAI',
+          subtitle: 'Intelligent LLM reasoning, RAG pipelines & autonomous agents',
+          barClass: '',
+          skills: [
+            { name: 'Python & Applied Machine Learning', level: 95 },
+            { name: 'LLMs, RAG Pipelines & Vector Search', level: 93 },
+            { name: 'AI Agents & Prompt Engineering', level: 94 }
+          ],
+          tags: ['Python', 'LLMs', 'RAG', 'AI Agents', 'OpenAI / Gemini API', 'Vector DB']
+        },
+        {
+          title: 'Full-Stack Web Engineering',
+          subtitle: 'High-speed, responsive & scalable modern web applications',
+          barClass: '',
+          skills: [
+            { name: 'React, Next.js & TypeScript', level: 92 },
+            { name: 'Node.js, REST & GraphQL APIs', level: 90 },
+            { name: 'Modern UI/UX & Responsive Architecture', level: 96 }
+          ],
+          tags: ['React', 'Next.js', 'TypeScript', 'Node.js', 'HTML5 / CSS3', 'REST API']
+        },
+        {
+          title: 'Cybersecurity & Cloud Architecture',
+          subtitle: 'Hardened infrastructure, threat defense & zero-trust systems',
+          barClass: 'emerald',
+          skills: [
+            { name: 'Network Defense & Linux Hardening', level: 89 },
+            { name: 'Zero-Trust Auth & OWASP Security', level: 88 },
+            { name: 'Cloud Deployment (AWS / Vercel)', level: 91 }
+          ],
+          tags: ['Cybersecurity', 'Linux', 'Zero-Trust', 'JWT / OAuth', 'AWS', 'Vercel']
+        },
+        {
+          title: 'Intelligent Workflow Automation',
+          subtitle: 'End-to-end process automation & resilient data systems',
+          barClass: 'amber',
+          skills: [
+            { name: 'API & Multi-Agent Workflow Automation', level: 93 },
+            { name: 'SQL & NoSQL Database Design', level: 88 },
+            { name: 'Git, GitHub & CI/CD Pipelines', level: 92 }
+          ],
+          tags: ['Automation', 'PostgreSQL', 'MongoDB', 'GitHub Actions', 'Webhooks', 'Docker']
+        }
+      ];
 
-    // 3. Education & Career Timeline Data (Highlighting Faridpur Zila School 2017)
-    const JOURNEY_DATA = [
-      {
-        id: 'j1',
-        period: '2024 – Present',
-        badge: 'Current Focus',
-        title: 'AI Systems, Full-Stack & Security Engineering',
-        place: 'Global Remote & Independent Tech Builder',
-        summary: 'Architecting production Generative AI agents, full-stack TypeScript web apps, and security-hardened cloud systems.',
-        highlights: [
-          'Building Retrieval-Augmented Generation (RAG) and multi-agent automation pipelines.',
-          'Delivering sleek, high-performance React & Next.js web platforms.',
-          'Implementing zero-trust API security and automated CI/CD workflows.'
-        ]
-      },
-      {
-        id: 'j2',
-        period: '2021 – 2024',
-        badge: 'Specialization',
-        title: 'Full-Stack Web & Cybersecurity Mastery',
-        place: 'Computer Science & Applied Systems',
-        summary: 'Deep-dived into modern JavaScript/TypeScript ecosystems, Linux server administration, and network security.',
-        highlights: [
-          'Mastered end-to-end web development with React, Node.js, SQL/NoSQL, and Tailwind CSS.',
-          'Practiced Linux hardening, OWASP security auditing, and cloud infrastructure management.'
-        ]
-      },
-      {
-        id: 'j3',
-        period: '2017 – 2019',
-        badge: 'Higher Secondary',
-        title: 'Higher Secondary Certificate (HSC) — Science',
-        place: 'Faridpur, Bangladesh',
-        summary: 'Strengthened foundations in Higher Mathematics, Physics, and ICT programming fundamentals.',
-        highlights: [
-          'Developed early algorithmic thinking, C/Python basics, and analytical problem-solving skills.'
-        ]
-      },
-      {
-        id: 'j4',
-        period: 'Batch of 2017',
-        badge: 'Milestone Foundation',
-        title: 'Secondary School Certificate (SSC) — Science Group',
-        place: 'Faridpur Zila School',
-        summary: 'Graduated from the historic Faridpur Zila School in 2017, building the discipline, curiosity, and academic excellence that drive my engineering career today.',
-        highlights: [
-          'Completed SSC in 2017 from Faridpur Zila School with a strong focus on Mathematics and General Science.',
-          'Active participant in science fairs, analytical competitions, and peer leadership.'
-        ]
-      }
-    ];
+      var PROJECTS_DATA = [
+        {
+          id: 'proj-1',
+          title: 'Autonomous AI Research & RAG Assistant',
+          category: 'AI & ML',
+          grad: 'grad-cyan',
+          summary: 'Multi-agent research assistant capable of indexing PDFs, documentation, and live sources to produce verified, citation-backed technical insights.',
+          architecture: 'Built with Python asynchronous pipelines, hybrid semantic + keyword retrieval, and a streaming web interface.',
+          impact: 'Cut technical research synthesis time by 75% while eliminating unsupported hallucinations through strict source grounding.',
+          tags: ['Python', 'LLMs', 'RAG', 'AI Agents', 'Next.js'],
+          liveUrl: 'https://github.com',
+          repoUrl: 'https://github.com'
+        },
+        {
+          id: 'proj-2',
+          title: 'Zero-Trust API & Network Threat Monitor',
+          category: 'Security',
+          grad: 'grad-emerald',
+          summary: 'Real-time security auditing and telemetry dashboard that detects anomalous API requests, broken authentication, and exposed Linux services.',
+          architecture: 'Combines an event-driven Python log analyzer with automated OWASP rule scoring and instant alert webhooks.',
+          impact: 'Identifies critical misconfigurations and rate-limit bypass attempts before production release.',
+          tags: ['Cybersecurity', 'Linux', 'Python', 'Zero-Trust', 'REST API'],
+          liveUrl: 'https://github.com',
+          repoUrl: 'https://github.com'
+        },
+        {
+          id: 'proj-3',
+          title: 'Next-Gen SaaS & Commerce Web Platform',
+          category: 'Full-Stack',
+          grad: 'grad-violet',
+          summary: 'Edge-optimized full-stack web platform featuring real-time analytics, role-based access control, and instant mobile-first navigation.',
+          architecture: 'Engineered with React, TypeScript, Node.js, and PostgreSQL with optimistic UI updates and zero-layout-shift styling.',
+          impact: 'Delivers sub-second load times and 99+ performance benchmarks across mobile and desktop browsers.',
+          tags: ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL'],
+          liveUrl: 'https://github.com',
+          repoUrl: 'https://github.com'
+        },
+        {
+          id: 'proj-4',
+          title: 'Smart Workflow & Data Pipeline Orchestrator',
+          category: 'Automation',
+          grad: 'grad-amber',
+          summary: 'Automated business and developer operations engine connecting webhooks, AI classifiers, and cloud databases without manual intervention.',
+          architecture: 'Event-driven worker queues with automatic retries, structured JSON validation, and real-time execution logs.',
+          impact: 'Automated 40+ hours of repetitive weekly data entry and reporting workflows with 99.9% reliability.',
+          tags: ['Automation', 'Python', 'Webhooks', 'SQL', 'CI/CD'],
+          liveUrl: 'https://github.com',
+          repoUrl: 'https://github.com'
+        }
+      ];
 
-    // 4. Technical Insights Data
-    const INSIGHTS_DATA = [
-      {
-        id: 'ins-1',
-        category: 'Generative AI',
-        readTime: '4 min read',
-        title: 'Why Hybrid Search + Reranking Beats Naive Vector RAG',
-        excerpt: 'Combining dense embeddings with sparse keyword matching eliminates blind spots in production LLM applications.',
-        paragraphs: [
-          'Pure vector similarity search often struggles with exact product codes, names, or domain-specific acronyms. By pairing dense embeddings with BM25 lexical search and applying a cross-encoder reranker, retrieval precision jumps dramatically.',
-          'In my Python AI pipelines, running both retrievers asynchronously keeps total latency under 250ms while ensuring the LLM receives only high-signal context.'
-        ],
-        code: `async def hybrid_search(query: str):\n    dense, sparse = await asyncio.gather(\n        vector_db.search(query, top_k=12),\n        bm25_index.search(query, top_k=12)\n    )\n    return reciprocal_rank_fusion(dense, sparse)[:5]`
-      },
-      {
-        id: 'ins-2',
-        category: 'Cybersecurity',
-        readTime: '5 min read',
-        title: 'Zero-Trust Principles Every Full-Stack Developer Must Apply',
-        excerpt: 'From strict token validation to rate-limiting and CSP headers—hardening modern web apps against automated attacks.',
-        paragraphs: [
-          'Modern web applications expose dozens of API endpoints. Treating internal services as implicitly trusted is one of the fastest paths to lateral privilege escalation.',
-          'Always enforce short-lived tokens, strict schema validation on every payload, and principle-of-least-privilege database roles.'
-        ],
-        code: `// Enforce strict rate-limiting & security headers\napp.use(helmet());\napp.use('/api/', rateLimit({ windowMs: 15 * 60 * 1000, max: 100 }));`
-      },
-      {
-        id: 'ins-3',
-        category: 'Full-Stack Web',
-        readTime: '3 min read',
-        title: 'Designing Sub-Second Interfaces with Modern Edge Architecture',
-        excerpt: 'How component-level caching, optimistic UI updates, and clean CSS architecture create an unforgettable user experience.',
-        paragraphs: [
-          'Users judge software quality within milliseconds. Eliminating layout shifts, minimizing JavaScript bundle bloat, and leveraging edge CDNs turn ordinary websites into flagship digital products.'
-        ],
-        code: `// Optimistic UI state transition\nsetItems(prev => [{ id: crypto.randomUUID(), ...newItem }, ...prev]);`
-      }
-    ];
+      var INSIGHTS_DATA = [
+        {
+          id: 'art-1',
+          category: 'Generative AI',
+          readTime: '4 min read',
+          title: 'Why Hybrid Retrieval Beats Naive Vector Search in Production RAG',
+          excerpt: 'Combining dense semantic embeddings with sparse BM25 keyword search solves acronym and exact-match blind spots.',
+          paragraphs: [
+            'Pure vector search often misses exact product codes, names, or technical identifiers. Combining semantic embeddings with lexical BM25 search and reranking delivers dramatically higher accuracy.',
+            'Running both retrievers concurrently keeps response latency low while ensuring the LLM receives high-precision context.'
+          ],
+          code: 'async def hybrid_retrieve(query: str):\n    dense, sparse = await asyncio.gather(\n        vector_store.search(query, k=10),\n        bm25_store.search(query, k=10)\n    )\n    return reciprocal_rank_fusion(dense, sparse)[:5]'
+        },
+        {
+          id: 'art-2',
+          category: 'Cybersecurity',
+          readTime: '5 min read',
+          title: 'Zero-Trust Principles Every Full-Stack Developer Should Enforce',
+          excerpt: 'Practical steps to harden APIs, validate payloads, and eliminate implicit trust across modern web applications.',
+          paragraphs: [
+            'Modern web apps expose numerous API routes. Treating internal services as implicitly trusted increases the blast radius of any single compromised token.',
+            'Always enforce short-lived credentials, strict input schema validation, rate limiting, and least-privilege database access.'
+          ],
+          code: '// Strict API rate limiting & input validation\napp.use("/api/", rateLimit({ windowMs: 900000, max: 100 }));\nconst payload = RequestSchema.parse(req.body);'
+        },
+        {
+          id: 'art-3',
+          category: 'Full-Stack Web',
+          readTime: '3 min read',
+          title: 'Zero-Dependency UI Engineering for Instant Load Speed',
+          excerpt: 'How clean CSS variables, semantic HTML, and lightweight vanilla JavaScript achieve 100% reliability anywhere.',
+          paragraphs: [
+            'Heavy third-party scripts can fail or block rendering on slow connections. Architecting self-contained interfaces with native CSS Grid, Flexbox, and clean state management ensures your portfolio never breaks.'
+          ],
+          code: '// Instant DOM hydration with zero external blocking scripts\ndocument.addEventListener("DOMContentLoaded", initPortfolio);'
+        }
+      ];
 
-    // -----------------------------------------------------------------------
-    // RENDER FUNCTIONS
-    // -----------------------------------------------------------------------
-    function renderSkillsBento() {
-      const container = document.getElementById('skills-bento-grid');
-      const colorMap = {
-        cyan: { badge: 'bg-cyan-500/10 text-cyan-500', bar: 'from-cyan-500 to-blue-500' },
-        violet: { badge: 'bg-violet-500/10 text-violet-500', bar: 'from-violet-500 to-fuchsia-500' },
-        emerald: { badge: 'bg-emerald-500/10 text-emerald-500', bar: 'from-emerald-500 to-teal-500' },
-        amber: { badge: 'bg-amber-500/10 text-amber-500', bar: 'from-amber-500 to-orange-500' }
+      var JOURNEY_DATA = [
+        {
+          period: '2024 – Present',
+          badge: 'Current Focus',
+          isTtc: false,
+          title: 'AI Systems, Full-Stack Web & Security Engineering',
+          place: 'Independent Tech Builder & Remote Collaborator',
+          summary: 'Designing and deploying production Generative AI agents, modern full-stack web platforms, and security-hardened cloud systems.',
+          bullets: [
+            'Architecting Retrieval-Augmented Generation (RAG) and multi-agent automation tools.',
+            'Building ultra-fast, responsive web applications with React, Next.js, and TypeScript.',
+            'Implementing zero-trust API security and automated GitHub CI/CD workflows.'
+          ]
+        },
+        {
+          period: '2020 – 2024',
+          badge: 'Technical Mastery',
+          isTtc: false,
+          title: 'Full-Stack Development, Linux & Cybersecurity Specialization',
+          place: 'Computer Science & Applied Systems Engineering',
+          summary: 'Mastered end-to-end web engineering, database architecture, network defense, and cloud infrastructure.',
+          bullets: [
+            'Built scalable REST/GraphQL backends and responsive frontend design systems.',
+            'Practiced Linux server hardening, vulnerability auditing, and secure authentication.'
+          ]
+        },
+        {
+          period: 'Batch of 2017',
+          badge: 'TTC Alumnus • SSC 2017',
+          isTtc: true,
+          title: 'Secondary School Certificate (SSC)',
+          place: 'Technical Training Center (TTC)',
+          summary: 'Passed SSC in 2017 from Technical Training Center (TTC), establishing the practical technical foundation, analytical discipline, and problem-solving mindset behind my engineering career.',
+          bullets: [
+            'Completed SSC in 2017 from Technical Training Center (TTC) with strong proficiency in technical fundamentals, mathematics, and science.',
+            'Built lifelong habits of hands-on experimentation, teamwork, and continuous technical growth.'
+          ]
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+         RENDER FUNCTIONS
+         ------------------------------------------------------------------- */
+      function renderSkills() {
+        var grid = document.getElementById('skills-grid');
+        if (!grid) return;
+        grid.innerHTML = SKILLS_DATA.map(function (group) {
+          var barsHtml = group.skills.map(function (s) {
+            return (
+              '<div>' +
+                '<div class="skill-row-head">' +
+                  '<span>' + s.name + '</span>' +
+                  '<span class="skill-pct">' + s.level + '%</span>' +
+                '</div>' +
+                '<div class="progress-track">' +
+                  '<div class="progress-fill ' + group.barClass + '" style="width:' + s.level + '%"></div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          var tagsHtml = group.tags.map(function (t) {
+            return '<span class="tech-tag">' + t + '</span>';
+          }).join('');
+
+          return (
+            '<div class="card">' +
+              '<div class="skill-card-top">' +
+                '<div>' +
+                  '<h3 class="skill-card-title">' + group.title + '</h3>' +
+                  '<p class="skill-card-sub">' + group.subtitle + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="skill-bars">' + barsHtml + '</div>' +
+              '<div class="tag-list">' + tagsHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      var activeCategory = 'All';
+
+      function renderFilterPills() {
+        var container = document.getElementById('filter-pills');
+        if (!container) return;
+        var categories = ['All', 'AI & ML', 'Full-Stack', 'Security', 'Automation'];
+        container.innerHTML = categories.map(function (cat) {
+          var activeClass = activeCategory === cat ? ' active' : '';
+          return '<button type="button" class="filter-pill' + activeClass + '" data-cat="' + cat + '">' + cat + '</button>';
+        }).join('');
+
+        var buttons = container.querySelectorAll('.filter-pill');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCategory = btn.getAttribute('data-cat');
+            renderFilterPills();
+            renderProjects();
+          });
+        });
+      }
+
+      function renderProjects() {
+        var grid = document.getElementById('projects-grid');
+        var searchInput = document.getElementById('project-search');
+        if (!grid) return;
+
+        var query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+        var filtered = PROJECTS_DATA.filter(function (p) {
+          var matchesCat = activeCategory === 'All' || p.category === activeCategory;
+          var matchesText =
+            p.title.toLowerCase().indexOf(query) !== -1 ||
+            p.summary.toLowerCase().indexOf(query) !== -1 ||
+            p.tags.some(function (t) { return t.toLowerCase().indexOf(query) !== -1; });
+          return matchesCat && matchesText;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="card" style="grid-column: 1 / -1; text-align: center; color: var(--text-secondary);">No matching projects found. Try a different keyword or filter.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (p) {
+          var tagsHtml = p.tags.map(function (t) {
+            return '<span class="tech-tag">' + t + '</span>';
+          }).join('');
+
+          return (
+            '<article class="project-card" data-project-id="' + p.id + '">' +
+              '<div>' +
+                '<div class="project-banner ' + p.grad + '">' +
+                  '<div class="banner-top">' +
+                    '<span class="banner-cat">' + p.category + '</span>' +
+                    '<span class="banner-arrow">↗</span>' +
+                  '</div>' +
+                  '<h3 class="project-title">' + p.title + '</h3>' +
+                '</div>' +
+                '<div class="project-body">' +
+                  '<p class="project-summary">' + p.summary + '</p>' +
+                  '<div class="tag-list" style="border-top: none; padding-top: 0;">' + tagsHtml + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="project-footer">' +
+                '<span>Inspect Architecture &amp; Case Study</span>' +
+                '<span>Details →</span>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        var cards = grid.querySelectorAll('.project-card');
+        cards.forEach(function (card) {
+          card.addEventListener('click', function () {
+            openProjectDetail(card.getAttribute('data-project-id'));
+          });
+        });
+      }
+
+      function openProjectDetail(id) {
+        var p = PROJECTS_DATA.find(function (item) { return item.id === id; });
+        if (!p) return;
+        document.getElementById('pm-banner').className = 'project-banner ' + p.grad;
+        document.getElementById('pm-category').textContent = p.category;
+        document.getElementById('pm-title').textContent = p.title;
+        document.getElementById('pm-summary').textContent = p.summary;
+        document.getElementById('pm-arch').textContent = p.architecture;
+        document.getElementById('pm-impact').textContent = p.impact;
+        document.getElementById('pm-live').href = p.liveUrl;
+        document.getElementById('pm-repo').href = p.repoUrl;
+        document.getElementById('pm-tags').innerHTML = p.tags.map(function (t) {
+          return '<span class="tech-tag">' + t + '</span>';
+        }).join('');
+        window.openModal('project-modal');
+      }
+
+      function renderInsights() {
+        var grid = document.getElementById('insights-grid');
+        if (!grid) return;
+        grid.innerHTML = INSIGHTS_DATA.map(function (art) {
+          return (
+            '<article class="card insight-card" data-article-id="' + art.id + '">' +
+              '<div>' +
+                '<div class="insight-meta">' +
+                  '<span class="insight-cat">' + art.category + '</span>' +
+                  '<span>' + art.readTime + '</span>' +
+                '</div>' +
+                '<h3 class="insight-title">' + art.title + '</h3>' +
+                '<p class="insight-excerpt">' + art.excerpt + '</p>' +
+              '</div>' +
+              '<span class="insight-link">Read Full Note →</span>' +
+            '</article>'
+          );
+        }).join('');
+
+        var cards = grid.querySelectorAll('.insight-card');
+        cards.forEach(function (card) {
+          card.addEventListener('click', function () {
+            openArticleDetail(card.getAttribute('data-article-id'));
+          });
+        });
+      }
+
+      function openArticleDetail(id) {
+        var art = INSIGHTS_DATA.find(function (item) { return item.id === id; });
+        if (!art) return;
+        document.getElementById('am-cat').textContent = art.category;
+        document.getElementById('am-time').textContent = art.readTime;
+        document.getElementById('am-title').textContent = art.title;
+        document.getElementById('am-body').innerHTML =
+          art.paragraphs.map(function (p) { return '<p>' + p + '</p>'; }).join('') +
+          '<pre class="code-snippet"><code>' + art.code + '</code></pre>';
+        window.openModal('article-modal');
+      }
+
+      function renderJourney() {
+        var container = document.getElementById('timeline-container');
+        if (!container) return;
+        container.innerHTML = JOURNEY_DATA.map(function (item) {
+          var ttcClass = item.isTtc ? ' ttc' : '';
+          var bulletsHtml = item.bullets.map(function (b) {
+            return '<li>' + b + '</li>';
+          }).join('');
+          return (
+            '<div class="timeline-item">' +
+              '<span class="timeline-dot' + ttcClass + '"></span>' +
+              '<div class="card">' +
+                '<div class="timeline-head">' +
+                  '<span class="timeline-badge' + ttcClass + '">' + item.badge + '</span>' +
+                  '<span class="timeline-period">' + item.period + '</span>' +
+                '</div>' +
+                '<h3 class="timeline-title">' + item.title + '</h3>' +
+                '<div class="timeline-place">' + item.place + '</div>' +
+                '<p style="font-size: 0.9rem; color: var(--text-secondary);">' + item.summary + '</p>' +
+                '<ul class="timeline-list">' + bulletsHtml + '</ul>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* -------------------------------------------------------------------
+         DYNAMIC TYPING ANIMATION
+         ------------------------------------------------------------------- */
+      function startTypingEffect() {
+        var el = document.getElementById('typing-text');
+        if (!el) return;
+        var roles = [
+          'AI & LLM Solutions Engineer',
+          'Full-Stack Web Developer',
+          'Cybersecurity & Cloud Architect',
+          'Workflow Automation Specialist',
+          'Technical Training Center (TTC) ’17'
+        ];
+        var roleIdx = 0;
+        var charIdx = roles[0].length;
+        var isDeleting = true;
+
+        function tick() {
+          var current = roles[roleIdx];
+          if (isDeleting) {
+            charIdx--;
+            el.textContent = current.substring(0, charIdx);
+            if (charIdx <= 0) {
+              isDeleting = false;
+              roleIdx = (roleIdx + 1) % roles.length;
+              setTimeout(tick, 350);
+              return;
+            }
+            setTimeout(tick, 35);
+          } else {
+            charIdx++;
+            el.textContent = current.substring(0, charIdx);
+            if (charIdx >= current.length) {
+              isDeleting = true;
+              setTimeout(tick, 1800);
+              return;
+            }
+            setTimeout(tick, 65);
+          }
+        }
+        setTimeout(tick, 1800);
+      }
+
+      /* -------------------------------------------------------------------
+         GLOBAL INTERACTIVE HELPERS (MODALS, THEME, TOAST, CLIPBOARD)
+         ------------------------------------------------------------------- */
+      window.openModal = function (id) {
+        var m = document.getElementById(id);
+        if (m) m.classList.add('open');
       };
 
-      container.innerHTML = SKILLS_BENTO.map(card => {
-        const theme = colorMap[card.accent];
-        return `
-          <div class="spotlight-card rounded-3xl bg-white dark:bg-cardDark border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-sm hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-6">
-            <div>
-              <div class="flex items-start justify-between gap-4 mb-5">
-                <div>
-                  <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">${card.title}</h3>
-                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">${card.subtitle}</p>
-                </div>
-                <div class="w-11 h-11 rounded-2xl ${theme.badge} flex items-center justify-center shrink-0">
-                  <i data-lucide="${card.icon}" class="w-5 h-5"></i>
-                </div>
-              </div>
+      window.closeModal = function (id) {
+        var m = document.getElementById(id);
+        if (m) m.classList.remove('open');
+      };
 
-              <div class="space-y-4">
-                ${card.skills.map(s => `
-                  <div>
-                    <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
-                      <span class="text-slate-700 dark:text-slate-200">${s.name}</span>
-                      <span class="font-mono text-slate-500 dark:text-slate-400">${s.level}%</span>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-white/5 overflow-hidden">
-                      <div class="h-full rounded-full bg-gradient-to-r ${theme.bar}" style="width: ${s.level}%"></div>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
+      window.backdropClose = function (event, id) {
+        if (event.target && event.target.id === id) {
+          window.closeModal(id);
+        }
+      };
 
-            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slate-100 dark:border-white/10">
-              ${card.tags.map(t => `<span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+      window.closeMobileMenu = function () {
+        var drawer = document.getElementById('mobile-drawer');
+        if (drawer) drawer.classList.remove('open');
+      };
 
-    let selectedProjectCategory = 'All';
+      window.showToast = function (msg) {
+        var container = document.getElementById('toast-container');
+        if (!container) return;
+        var item = document.createElement('div');
+        item.className = 'toast-item';
+        item.textContent = msg;
+        container.appendChild(item);
+        setTimeout(function () {
+          if (item.parentNode) item.parentNode.removeChild(item);
+        }, 3200);
+      };
 
-    function renderProjectPills() {
-      const categories = ['All', 'AI & Automation', 'Full-Stack Web', 'Cybersecurity'];
-      const pillContainer = document.getElementById('project-category-pills');
-      pillContainer.innerHTML = categories.map(cat => `
-        <button onclick="filterProjectsByCat('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
-          selectedProjectCategory === cat
-            ? 'bg-cyan-500 text-slate-950 shadow-sm'
-            : 'bg-white dark:bg-cardDark text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-cyan-500/40'
-        }">
-          ${cat}
-        </button>
-      `).join('');
-    }
+      window.copyEmail = function () {
+        var email = 'zubayer.dev@gmail.com';
+        var temp = document.createElement('textarea');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          window.showToast('Copied email: ' + email);
+        } catch (e) {
+          window.showToast('Email: ' + email);
+        }
+        document.body.removeChild(temp);
+      };
 
-    function filterProjectsByCat(cat) {
-      selectedProjectCategory = cat;
-      renderProjectPills();
-      renderProjectsGrid();
-    }
+      /* -------------------------------------------------------------------
+         INITIALIZATION ON DOM CONTENT LOADED
+         ------------------------------------------------------------------- */
+      function init() {
+        renderSkills();
+        renderFilterPills();
+        renderProjects();
+        renderInsights();
+        renderJourney();
+        startTypingEffect();
 
-    document.getElementById('project-search-input').addEventListener('input', renderProjectsGrid);
+        var searchInput = document.getElementById('project-search');
+        if (searchInput) {
+          searchInput.addEventListener('input', renderProjects);
+        }
 
-    function renderProjectsGrid() {
-      const query = document.getElementById('project-search-input').value.toLowerCase().trim();
-      const grid = document.getElementById('projects-grid');
+        var mobileBtn = document.getElementById('mobile-menu-toggle');
+        if (mobileBtn) {
+          mobileBtn.addEventListener('click', function () {
+            var drawer = document.getElementById('mobile-drawer');
+            if (drawer) drawer.classList.toggle('open');
+          });
+        }
 
-      const filtered = PROJECTS_DATA.filter(p => {
-        const matchCat = selectedProjectCategory === 'All' || p.category === selectedProjectCategory;
-        const matchText =
-          p.title.toLowerCase().includes(query) ||
-          p.summary.toLowerCase().includes(query) ||
-          p.tags.some(t => t.toLowerCase().includes(query));
-        return matchCat && matchText;
-      });
+        var themeBtn = document.getElementById('theme-btn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var html = document.documentElement;
+            if (html.classList.contains('dark')) {
+              html.classList.remove('dark');
+              html.classList.add('light');
+              window.showToast('Switched to Light Mode');
+            } else {
+              html.classList.remove('light');
+              html.classList.add('dark');
+              window.showToast('Switched to Dark Mode');
+            }
+          });
+        }
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 rounded-3xl border border-dashed border-slate-300 dark:border-white/15 text-slate-500 text-sm">No matching projects found. Try clearing the search filter.</div>`;
-        return;
+        var contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+          contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var nameInput = document.getElementById('sender-name');
+            var senderName = nameInput ? nameInput.value : 'Friend';
+            window.showToast('Thank you, ' + senderName + '! Your message has been sent to Zubayer.');
+            contactForm.reset();
+          });
+        }
       }
 
-      grid.innerHTML = filtered.map(p => `
-        <article onclick="openProjectCaseModal('${p.id}')" class="spotlight-card cursor-pointer group rounded-3xl bg-white dark:bg-cardDark border border-slate-200/80 dark:border-white/10 overflow-hidden shadow-sm hover:border-cyan-500/50 hover:shadow-xl transition-all flex flex-col justify-between">
-          <div>
-            <!-- Visual Gradient Header -->
-            <div class="h-44 p-6 bg-gradient-to-br ${p.gradient} text-white flex flex-col justify-between relative overflow-hidden">
-              <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-black/25 backdrop-blur-md">${p.category}</span>
-                <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                </span>
-              </div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold leading-snug">${p.title}</h3>
-            </div>
-
-            <div class="p-6 space-y-4">
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.summary}</p>
-              <div class="flex flex-wrap gap-1.5">
-                ${p.tags.map(t => `<span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
-              </div>
-            </div>
-          </div>
-
-          <div class="px-6 py-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between text-xs font-semibold text-cyan-600 dark:text-cyan-400">
-            <span>View Architecture & Case Study</span>
-            <span class="font-mono text-slate-400">Details &rarr;</span>
-          </div>
-        </article>
-      `).join('');
-      lucide.createIcons();
-    }
-
-    function openProjectCaseModal(id) {
-      const p = PROJECTS_DATA.find(item => item.id === id);
-      if (!p) return;
-      document.getElementById('case-modal-banner').className = `h-44 sm:h-56 p-6 sm:p-8 flex flex-col justify-between relative bg-gradient-to-br ${p.gradient} text-white`;
-      document.getElementById('case-modal-category').textContent = p.category;
-      document.getElementById('case-modal-title').textContent = p.title;
-      document.getElementById('case-modal-desc').textContent = p.summary;
-      document.getElementById('case-modal-arch').textContent = p.architecture;
-      document.getElementById('case-modal-impact').textContent = p.impact;
-      document.getElementById('case-modal-live').href = p.liveUrl;
-      document.getElementById('case-modal-code').href = p.codeUrl;
-      document.getElementById('case-modal-tags').innerHTML = p.tags
-        .map(t => `<span class="px-3 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-slate-200">${t}</span>`)
-        .join('');
-
-      openModal('project-case-modal');
-      lucide.createIcons();
-    }
-
-    function renderJourneyTimeline() {
-      const container = document.getElementById('journey-timeline');
-      container.innerHTML = JOURNEY_DATA.map((item, idx) => `
-        <div class="relative pl-6 sm:pl-9">
-          <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full ${item.id === 'j4' ? 'bg-emerald-400 ring-4 ring-emerald-500/20' : 'bg-cyan-500 ring-4 ring-white dark:ring-obsidian'}"></span>
-          <div onclick="toggleJourneyCard('${item.id}')" class="spotlight-card cursor-pointer rounded-2xl bg-white dark:bg-cardDark border ${item.id === 'j4' ? 'border-emerald-500/40' : 'border-slate-200/80 dark:border-white/10'} p-5 sm:p-6 hover:border-cyan-500/50 transition-all">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold ${item.id === 'j4' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400'}">
-                ${item.badge}
-              </span>
-              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${item.period}</span>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${item.title}</h3>
-              <i data-lucide="chevron-down" id="j-icon-${item.id}" class="w-4 h-4 text-slate-400 transition-transform ${idx === 0 || item.id === 'j4' ? 'rotate-180' : ''}"></i>
-            </div>
-            <p class="text-xs sm:text-sm font-semibold text-cyan-600 dark:text-cyan-400 mt-0.5">${item.place}</p>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">${item.summary}</p>
-
-            <div id="j-body-${item.id}" class="${idx === 0 || item.id === 'j4' ? 'block' : 'hidden'} mt-4 pt-3 border-t border-slate-100 dark:border-white/10">
-              <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                ${item.highlights.map(h => `<li>${h}</li>`).join('')}
-              </ul>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function toggleJourneyCard(id) {
-      document.getElementById(`j-body-${id}`).classList.toggle('hidden');
-      document.getElementById(`j-icon-${id}`).classList.toggle('rotate-180');
-    }
-
-    function renderInsightsGrid() {
-      const grid = document.getElementById('insights-grid');
-      grid.innerHTML = INSIGHTS_DATA.map(ins => `
-        <article onclick="openInsightReader('${ins.id}')" class="spotlight-card cursor-pointer group p-6 rounded-3xl bg-white dark:bg-cardDark border border-slate-200/80 dark:border-white/10 hover:border-cyan-500/40 transition-all flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 font-semibold">${ins.category}</span>
-              <span>${ins.readTime}</span>
-            </div>
-            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">${ins.title}</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 line-clamp-3">${ins.excerpt}</p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between text-xs font-semibold text-cyan-600 dark:text-cyan-400">
-            <span>Read Article</span>
-            <i data-lucide="book-open" class="w-4 h-4"></i>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function openInsightReader(id) {
-      const ins = INSIGHTS_DATA.find(item => item.id === id);
-      if (!ins) return;
-      document.getElementById('reader-category').textContent = ins.category;
-      document.getElementById('reader-time').textContent = ins.readTime;
-      document.getElementById('reader-title').textContent = ins.title;
-      document.getElementById('reader-body').innerHTML = `
-        ${ins.paragraphs.map(p => `<p>${p}</p>`).join('')}
-        <pre class="p-4 rounded-2xl bg-slate-950 text-cyan-300 font-mono text-xs overflow-x-auto border border-white/10"><code>${ins.code}</code></pre>
-      `;
-      openModal('insight-reader-modal');
-      lucide.createIcons();
-    }
-
-    function renderHeatmap() {
-      const container = document.getElementById('contribution-heatmap');
-      const shades = [
-        'bg-slate-200 dark:bg-white/5',
-        'bg-emerald-300 dark:bg-emerald-900',
-        'bg-emerald-400 dark:bg-emerald-700',
-        'bg-emerald-500'
-      ];
-      let html = '';
-      for (let i = 0; i < 252; i++) {
-        const r = Math.random();
-        const lvl = r > 0.78 ? 3 : r > 0.55 ? 2 : r > 0.32 ? 1 : 0;
-        html += `<span class="w-3 h-3 rounded-sm ${shades[lvl]}"></span>`;
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
       }
-      container.innerHTML = html;
-    }
-
-    // -----------------------------------------------------------------------
-    // TYPING EFFECT, THEME, CLIPBOARD & MODALS
-    // -----------------------------------------------------------------------
-    const TYPING_ROLES = [
-      'AI & LLM Solutions Engineer',
-      'Full-Stack Web Architect',
-      'Cybersecurity Enthusiast',
-      'Faridpur Zila School ’17 Alumnus'
-    ];
-    let rIndex = 0, cIndex = 0, deleting = false;
-
-    function tickTyping() {
-      const el = document.getElementById('typing-role');
-      if (!el) return;
-      const word = TYPING_ROLES[rIndex];
-      el.textContent = deleting ? word.substring(0, cIndex - 1) : word.substring(0, cIndex + 1);
-      cIndex += deleting ? -1 : 1;
-
-      let delay = deleting ? 38 : 80;
-      if (!deleting && cIndex === word.length) {
-        delay = 1900;
-        deleting = true;
-      } else if (deleting && cIndex === 0) {
-        deleting = false;
-        rIndex = (rIndex + 1) % TYPING_ROLES.length;
-        delay = 320;
-      }
-      setTimeout(tickTyping, delay);
-    }
-
-    // Dark / Light Mode Toggle
-    const htmlRoot = document.documentElement;
-    const storedTheme = localStorage.getItem('zubayer_theme');
-    if (storedTheme === 'light') {
-      htmlRoot.classList.remove('dark');
-    } else {
-      htmlRoot.classList.add('dark');
-    }
-
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      htmlRoot.classList.toggle('dark');
-      const isDark = htmlRoot.classList.contains('dark');
-      localStorage.setItem('zubayer_theme', isDark ? 'dark' : 'light');
-      showToast(`${isDark ? 'Obsidian Dark' : 'Clean Light'} mode activated`);
-    });
-
-    // Mobile Menu Drawer
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-drawer').classList.toggle('hidden');
-    });
-    function closeMobileDrawer() {
-      document.getElementById('mobile-drawer').classList.add('hidden');
-    }
-
-    // Copy Email using execCommand fallback
-    function copyEmailAddress() {
-      const temp = document.createElement('textarea');
-      temp.value = 'zubayer.dev@gmail.com';
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      showToast('Copied zubayer.dev@gmail.com to clipboard!');
-    }
-
-    function handleContactMessage(e) {
-      e.preventDefault();
-      e.target.reset();
-      showToast('Thank you! Your message has been sent to Zubayer.');
-    }
-
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function openResumeModal() {
-      openModal('resume-modal');
-      lucide.createIcons();
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById('toast-container');
-      const item = document.createElement('div');
-      item.className = 'pointer-events-auto px-4 py-3 rounded-2xl bg-slate-900 dark:bg-cyan-500 text-white dark:text-slate-950 font-semibold text-xs sm:text-sm shadow-2xl border border-white/10 transition-all';
-      item.textContent = msg;
-      box.appendChild(item);
-      setTimeout(() => {
-        item.style.opacity = '0';
-        setTimeout(() => item.remove(), 300);
-      }, 3000);
-    }
-
-    // Interactive Spotlight Mouse Tracking on Bento & Project Cards
-    document.addEventListener('mousemove', e => {
-      document.querySelectorAll('.spotlight-card').forEach(card => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      });
-    });
-
-    // Scroll Reveal IntersectionObserver
-    function initScrollReveal() {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    }
-
-    // Initialize Application
-    window.addEventListener('DOMContentLoaded', () => {
-      renderSkillsBento();
-      renderProjectPills();
-      renderProjectsGrid();
-      renderJourneyTimeline();
-      renderInsightsGrid();
-      renderHeatmap();
-      tickTyping();
-      initScrollReveal();
-      lucide.createIcons();
-    });
+    })();
   </script>
 </body>
 </html>
